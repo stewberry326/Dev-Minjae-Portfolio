@@ -281,7 +281,7 @@
     "categoryLabel": "공간 경험",
     "platform": "visionOS",
     "status": "visionOS 앱 출시",
-    "statusNote": "본인 진술 기준",
+    "statusNote": "공개 스토어 확인",
     "headline": "손짓에 반응하는 캐릭터의\n움직임을 구현했습니다",
     "description": "캐릭터 행동과 애니메이션을 맡았습니다. 상태가 바뀔 때 위치가 어긋나는 문제를 디버그 콘솔로 재현하고, 손 제스처 통합 뒤 Vision Pro에서 확인했습니다.",
     "role": "캐릭터 행동·애니메이션 구현",
@@ -381,6 +381,10 @@
       }
     ],
     "links": [
+      {
+        "label": "App Store에서 OVO 보기",
+        "url": "https://apps.apple.com/kr/app/ovo/id6778698731"
+      },
       {
         "label": "GitHub에서 팀 코드 보기",
         "url": "https://github.com/DeveloperAcademy-POSTECH/2026-C3-A1-VisionBBusheo"
