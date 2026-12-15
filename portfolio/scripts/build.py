@@ -17,9 +17,9 @@ def external_links(links, cls='text-link'):
     return ''.join(f'<a class="{cls}" href="{esc(link["url"])}" target="_blank" rel="noopener noreferrer">{esc(link["label"])}<span class="sr-only">（새 창）</span></a>' for link in links)
 
 
-def image_path(key):
+def image_path(key, directory='assets/projects'):
     for ext in ('webp', 'png', 'jpg', 'jpeg'):
-        path = f'assets/projects/{key}.{ext}'
+        path = f'{directory}/{key}.{ext}'
         if (ROOT / path).is_file():
             return path
     return None
@@ -53,17 +53,24 @@ def card(project, featured=False):
     summary = project.get('cardSummary', project['description'])
     link = f'projects/{project["slug"]}/'
     link_label = '대표 프로젝트 읽기' if featured else '프로젝트 읽기'
+    links = external_links(project['links'])
+    resources = f'<div class="resource-links">{links}</div>' if links else ''
     return f'''<article class="project-card {'featured' if featured else ''}" data-category="{project['category']}">
 {visual(project, detail=featured)}
 <div class="card-body">
 <h3>{esc(title)}</h3>
 <div class="card-topline"><span class="platform">{esc(project['name'])}</span><span class="status">{esc(project['status'])}</span></div>
 <p class="card-description">{esc(summary)}</p>
-<div class="card-bottom"><span>맡은 일: {esc(project['role'])}</span><a class="text-link project-link" href="{link}">{link_label}<span class="sr-only">: {esc(title)}</span></a></div></div></article>'''
+<div class="card-bottom"><span>맡은 일: {esc(project['role'])}</span><a class="text-link project-link" href="{link}">{link_label}<span class="sr-only">: {esc(title)}</span></a></div>{resources}</div></article>'''
 
 
 def home():
     headline = '<br>'.join(esc(line) for line in site['headline'])
+    portrait_path = image_path('profile', 'assets')
+    if portrait_path:
+        portrait = f'<img class="profile-photo" src="{esc(portrait_path)}" alt="권민재의 프로필 사진" width="240" height="240" loading="lazy">'
+    else:
+        portrait = '<div class="profile-photo profile-placeholder" aria-hidden="true">MK</div>'
     body = f'''<main id="main"><section class="hero container" id="top"><h1>{headline}</h1><div class="hero-copy"><p>{esc(site['intro'])}</p><a class="text-link hero-link" href="#projects">프로젝트 보기</a></div></section>
 <section class="projects-section container" id="projects"><div class="section-heading"><h2>프로젝트</h2></div>
 <div class="filters" role="group" aria-label="프로젝트 주제 필터" hidden><button type="button" data-filter="all" aria-pressed="true">전체</button><button type="button" data-filter="spatial" aria-pressed="false">공간 경험</button><button type="button" data-filter="communication" aria-pressed="false">소통 경험</button><button type="button" data-filter="data" aria-pressed="false">데이터 경험</button></div><p class="sr-only" id="filter-status" aria-live="polite"></p>
@@ -72,7 +79,7 @@ def home():
 <article><h3><a href="projects/dyno/#iteration">움직이는 벽 때문에 어지러웠을 때</a></h3><p>큰 벽이 시야를 채운 채 움직이자 어지러웠습니다. 배경을 고정하고 바위만 움직이도록 바꾼 뒤, Vision Pro를 쓰고 다시 확인했습니다.</p></article>
 <article><h3><a href="projects/mogapa/#iteration">같은 말을 다시 입력해야 했을 때</a></h3><p>모의 대화 중 상대가 놓친 문장을 다시 입력해야 했습니다. 최근 문구를 남겨 재생할 수 있게 시제품을 바꿨고, 팀이 출시 앱에 반영했습니다.</p></article>
 <article><h3><a href="projects/ovo/#verification">손짓으로 조작하는 기능이 준비되기 전</a></h3><p>캐릭터 움직임을 버튼으로 바꿔 볼 수 있는 도구를 만들었습니다. 버튼을 여러 번 눌러 오류를 재현하고, 손짓을 연결한 뒤에는 실제 기기에서도 확인했습니다.</p></article></div></section>
-<section class="about-section container" id="about"><h2>소개</h2><div class="about-copy"><p>{esc(site['about'])}</p>{external_links(site['links'])}</div></section></main>'''
+<section class="about-section container" id="about">{portrait}<div class="about-copy"><h2>소개</h2><p>{esc(site['about'])}</p><div class="resource-links">{external_links(site['links'])}</div></div></section></main>'''
     return shell(site['title'], site['description'], body)
 
 

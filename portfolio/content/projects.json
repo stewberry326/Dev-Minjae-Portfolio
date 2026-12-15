@@ -131,6 +131,10 @@
       {
         "label": "App Store에서 DYNO 보기",
         "url": "https://apps.apple.com/kr/app/dyno/id6829603184"
+      },
+      {
+        "label": "GitHub에서 팀 코드 보기",
+        "url": "https://github.com/DeveloperAcademy-POSTECH/2026-C6-A09-SuperVision"
       }
     ],
     "evidence": "App Store에서 출시와 업데이트 이력을 볼 수 있습니다. 튜토리얼, 타이머 시작 조건, 조작별 효과음은 제 작업 이력에서 확인했습니다.",
@@ -145,7 +149,7 @@
     "categoryLabel": "소통 경험",
     "platform": "iOS · Web Prototype",
     "status": "iOS 앱 출시",
-    "statusNote": "본인 진술 기준",
+    "statusNote": "공개 스토어 확인",
     "headline": "말하기 어려운 순간에\n쓸 수 있는 대화 도구",
     "description": "웹 시제품을 만들어 팀원들과 말하지 않는 상황을 가정해 대화했습니다. 그때 찾은 입력·재생의 불편을 개선했고, iOS 앱의 빠른 말하기 화면을 구현했습니다.",
     "role": "웹 시제품·빠른 말하기 화면 구현",
@@ -255,7 +259,16 @@
         "limit": "팀 내부 모의 대화에서 얻은 정성적 피드백입니다. 실제 대상 사용자의 사용성과 출시 후 효과는 이번 사례의 검증 범위 밖입니다."
       }
     ],
-    "links": [],
+    "links": [
+      {
+        "label": "App Store에서 모가파 보기",
+        "url": "https://apps.apple.com/kr/app/%EB%AA%A8%EA%B0%80%ED%8C%8C/id6794628552"
+      },
+      {
+        "label": "GitHub에서 팀 코드 보기",
+        "url": "https://github.com/DeveloperAcademy-POSTECH/2026-C4-A02-Poyongyong"
+      }
+    ],
     "evidence": "빠른 말하기 화면과 문구·카테고리 작업은 코드 이력에서 확인했습니다.",
     "coverAlt": "모가파의 실제 빠른 말하기 화면",
     "cardTitle": "입력한 문장을 읽어 주는 대화 앱",
@@ -367,7 +380,12 @@
         "limit": "시뮬레이터 반복 입력과 Vision Pro 통합 확인을 진행했습니다. 성능과 정서적 효과는 별도로 측정하지 않았습니다."
       }
     ],
-    "links": [],
+    "links": [
+      {
+        "label": "GitHub에서 팀 코드 보기",
+        "url": "https://github.com/DeveloperAcademy-POSTECH/2026-C3-A1-VisionBBusheo"
+      }
+    ],
     "evidence": "부유·이동 제어의 변경은 코드 이력을 대조했습니다. 실기기 확인 범위는 직접 시험한 동작입니다.",
     "coverAlt": "OVO 캐릭터와 공간 상호작용의 실제 화면",
     "cardTitle": "손짓에 반응하는 캐릭터 앱",
