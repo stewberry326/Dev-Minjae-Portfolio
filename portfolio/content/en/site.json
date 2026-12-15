@@ -1,7 +1,9 @@
 {
-  "title": "Minjae Kwon | Projects and Reflections",
-  "description": "Projects by Minjae Kwon, including a climbing game, a conversational aid, and a jellyfish forecast map.",
-  "headline": ["Minjae Kwon"],
-  "intro": "I helped design, build, and ship a climbing game and an app that reads typed messages aloud. I redesigned a scene that made me dizzy in the headset and simplified message playback after trying a conversation with my team.",
-  "about": "I studied technology management and computer science. At the Apple Developer Academy @ POSTECH, I teamed up with designers and developers to build and release apps. I worked on gameplay and interfaces and used hands-on testing to spot where people might get stuck."
+  "title": "Minjae Kwon | Product & Development Portfolio",
+  "description": "Minjae Kwon's portfolio. See how I designed gameplay for Vision Pro, prototyped an iOS speech aid, and built an interactive forecast map.",
+  "headline": [
+    "Minjae Kwon"
+  ],
+  "intro": "I designed the climb in a Vision Pro game and built a prototype for an iOS speech aid. In the game, a moving wall made me dizzy. In the prototype, a missed message meant typing it twice. Both problems changed what we shipped.",
+  "about": "I studied technology management and computer science. At the Apple Developer Academy @ POSTECH, I worked with designers and developers on iOS and Vision Pro apps. My work ranged from designing climbing controls in Unity to building a screen that reads typed messages aloud."
 }

@@ -4,9 +4,15 @@ import json
 import os
 from pathlib import Path
 import shutil
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'dist'
+LINK_ICONS = {
+    'apps.apple.com': 'app-store',
+    'github.com': 'github',
+    'www.linkedin.com': 'linkedin',
+}
 
 
 def esc(value):
@@ -36,8 +42,23 @@ class Portfolio:
     def t(self, label):
         return self.labels[label] if self.lang == 'en' else label
 
-    def external_links(self, links, cls='text-link'):
-        return ''.join(f"""<a class="{cls}" href="{esc(link["url"])}" target="_blank" rel="noopener noreferrer">{esc(link["label"])}<span class="sr-only">{self.t('（새 창）')}</span></a>""" for link in links)
+    def external_links(self, links):
+        markup = []
+        for link in links:
+            url, label = link['url'], esc(link['label'])
+            icon = LINK_ICONS.get(urlsplit(url).hostname)
+            css_class = 'icon-link' if icon else 'text-link'
+            content = label
+            if icon:
+                content = (
+                    f'<img src="/assets/icons/{icon}.svg" width="22" height="22" alt="" aria-hidden="true">'
+                    f'<span class="sr-only">{label}</span>'
+                )
+            markup.append(
+                f'<a class="{css_class}" href="{esc(url)}" title="{label}" target="_blank" rel="noopener noreferrer">'
+                f'{content}<span class="sr-only">{self.t("（새 창）")}</span></a>'
+            )
+        return ''.join(markup)
 
     def visual(self, project, detail=False):
         real = image_path(project['slug'] + '-cover')
@@ -139,10 +160,10 @@ class Portfolio:
     def detail(self, project, index):
         related = self.projects[(index + 1) % len(self.projects)]
         toc = ''.join(f'<a href="#{s["id"]}">{esc(s["label"])}</a>' for s in project['sections'])
-        body = f'''<main id="main"><div class="case-intro container" id="top"><a class="back-link" href="{self.home_url}#projects">{self.t('전체 프로젝트')}</a><div class="case-topline"><span class="platform">{esc(project['platform'])}</span><span class="status">{esc(project['status'])}</span></div><p class="case-name">{esc(project['name'])}</p><h1>{esc(project['headline']).replace(chr(10), '<br> ')}</h1><p class="case-deck">{esc(project['description'])}</p><div class="case-actions">{self.external_links(project['links'], 'button primary')}<a class="button secondary" href="#summary">{self.t('핵심만 보기')}</a><button type="button" class="button secondary print-button" hidden>{self.t('인쇄 / PDF 저장')}</button></div>
+        body = f'''<main id="main"><div class="case-intro container" id="top"><a class="back-link" href="{self.home_url}#projects">{self.t('전체 프로젝트')}</a><div class="case-topline"><span class="platform">{esc(project['platform'])}</span><span class="status">{esc(project['status'])}</span></div><p class="case-name">{esc(project['name'])}</p><h1>{esc(project['headline']).replace(chr(10), '<br> ')}</h1><p class="case-deck">{esc(project['description'])}</p><div class="case-actions">{self.external_links(project['links'])}<a class="button secondary" href="#summary">{self.t('핵심만 보기')}</a><button type="button" class="button secondary print-button" hidden>{self.t('인쇄 / PDF 저장')}</button></div>
     <dl class="fact-grid">{''.join(f'<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>' for a,b in project['facts'])}</dl></div>
     <div class="case-layout container"><aside class="case-sidebar"><p class="sidebar-heading">{self.t('이 글에서')}</p><nav aria-label="{self.t('사례 목차')}"><a href="#summary">{self.t('한눈에 보기')}</a>{toc}</nav><div class="sidebar-tech"><p>{self.t('사용 기술·작업 맥락')}</p><div class="chips">{chips(project['tech'])}</div></div></aside><article class="case-story"><section class="summary-section" id="summary"><h2>{esc(project['question'])}</h2><p>{esc(project['summary'])}</p><div class="perspectives"><div><span>{self.t('PM 관점')}</span><p>{esc(project['pm'])}</p></div><div><span>{self.t('개발 관점')}</span><p>{esc(project['dev'])}</p></div></div><p class="team-note"><strong>{self.t('기여 구분')}</strong> {esc(project['teamRole'])}</p>{self.visual(project)}</section>
-    {''.join(self.section_html(s) for s in project['sections'])}<section class="evidence-section"><h2 class="evidence-title">{self.t('근거와 자료')}</h2><p>{esc(project['evidence'])}</p>{self.external_links(project['links'])}</section></article></div>
+    {''.join(self.section_html(s) for s in project['sections'])}<section class="evidence-section"><h2 class="evidence-title">{self.t('근거와 자료')}</h2><p>{esc(project['evidence'])}</p><div class="resource-links">{self.external_links(project['links'])}</div></section></article></div>
     <section class="next-project container"><div><h2>{self.t('다음 프로젝트')}: {esc(related['name'])}</h2><p>{esc(related['question'])}</p></div><a class="button primary" href="../{related['slug']}/">{self.t('사례 읽기')}</a></section></main>'''
         return self.shell(project['name'] + ' · ' + self.site['title'], project['description'], body, f'projects/{project["slug"]}/', article=True)
 

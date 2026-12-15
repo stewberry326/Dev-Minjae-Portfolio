@@ -31,7 +31,8 @@ class Page(HTMLParser):
         if tag == 'h1':
             self.h1s += 1
         if tag == 'img':
-            assert attrs.get('alt'), f'Missing image alternative: {self.path}'
+            decorative = attrs.get('aria-hidden') == 'true' and attrs.get('alt') == ''
+            assert decorative or attrs.get('alt'), f'Missing image alternative: {self.path}'
         for attr in ('href', 'src'):
             if attr in attrs:
                 self.refs.append(attrs[attr])
