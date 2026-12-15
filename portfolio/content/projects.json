@@ -130,10 +130,12 @@
     "links": [
       {
         "label": "App Store에서 DYNO 보기",
+        "labelEn": "View DYNO on the App Store",
         "url": "https://apps.apple.com/kr/app/dyno/id6829603184"
       },
       {
         "label": "GitHub에서 팀 코드 보기",
+        "labelEn": "View team code on GitHub",
         "url": "https://github.com/DeveloperAcademy-POSTECH/2026-C6-A09-SuperVision"
       }
     ],
@@ -262,10 +264,12 @@
     "links": [
       {
         "label": "App Store에서 모가파 보기",
+        "labelEn": "View Mogapa on the App Store",
         "url": "https://apps.apple.com/kr/app/%EB%AA%A8%EA%B0%80%ED%8C%8C/id6794628552"
       },
       {
         "label": "GitHub에서 팀 코드 보기",
+        "labelEn": "View team code on GitHub",
         "url": "https://github.com/DeveloperAcademy-POSTECH/2026-C4-A02-Poyongyong"
       }
     ],
@@ -383,10 +387,12 @@
     "links": [
       {
         "label": "App Store에서 OVO 보기",
+        "labelEn": "View OVO on the App Store",
         "url": "https://apps.apple.com/kr/app/ovo/id6778698731"
       },
       {
         "label": "GitHub에서 팀 코드 보기",
+        "labelEn": "View team code on GitHub",
         "url": "https://github.com/DeveloperAcademy-POSTECH/2026-C3-A1-VisionBBusheo"
       }
     ],
