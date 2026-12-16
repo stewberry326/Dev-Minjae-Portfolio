@@ -34,7 +34,9 @@ p { line-height: 1.85; }
 .skip-link:focus { top: 10px; }
 .site-header { position: sticky; top: 0; z-index: 10; background: rgba(252,252,253,.97); border-bottom: 1px solid var(--line); }
 .header-inner { width: min(var(--max), calc(100% - 96px)); margin: auto; min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.brand { display: flex; gap: 15px; align-items: baseline; }
+.brand { display: flex; align-items: baseline; gap: 9px; white-space: nowrap; line-height: 1.25; }
+.brand-name { font-size: 1.3rem; font-weight: 750; letter-spacing: -.045em; }
+.brand-label { color: var(--accent); font-size: .9375rem; font-weight: 550; letter-spacing: -.02em; }
 .brand:hover { text-decoration: none; }
 .site-header nav { display: flex; gap: 30px; font-size: .875rem; }
 .site-header nav a { white-space: nowrap; }
@@ -189,6 +191,15 @@ p { line-height: 1.85; }
   .ownership>div { grid-template-columns: 85px 1fr; gap: 10px; }
   .next-project { display: block; padding-block: 30px; }
   .next-project .button { margin-top: 20px; }
+}
+@media (max-width: 470px) {
+  .brand { flex-direction: column; gap: 1px; justify-content: center; min-height: 44px; }
+  .brand-name { font-size: 1rem; }
+  .brand-label { font-size: .75rem; }
+}
+@media (max-width: 355px) {
+  .site-header nav { gap: 9px; font-size: .8rem; }
+  .language-switch { padding-left: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print {

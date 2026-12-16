@@ -126,15 +126,18 @@ class Portfolio:
                 f'<link rel="alternate" hreflang="en" href="{esc(self.base + en_path)}">'
                 f'<link rel="alternate" hreflang="x-default" href="{esc(self.base + ko_path)}">'
             )
-        brand = '<img src="/assets/favicon.svg" width="36" height="36" alt="" aria-hidden="true">'
+        brand = (
+            f'<span class="brand-name">{esc(self.site["displayName"])}</span>'
+            f'<span class="brand-label">{self.t("포트폴리오")}</span>'
+        )
         updated = esc(self.site['updated'])
         update_label = f'Updated {updated}' if self.lang == 'en' else f'{updated} 업데이트'
         return f'''<!doctype html>
     <html lang="{self.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{esc(title)}</title><meta name="description" content="{esc(description)}"><meta name="theme-color" content="#fcfcfd">
     <meta property="og:type" content="{'article' if article else 'website'}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:locale" content="{locale}"><meta property="og:locale:alternate" content="{other_locale}">{metadata}
-    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css"><script src="/assets/app.js" defer></script></head>
-    <body><a class="skip-link" href="#main">{self.t('본문으로 이동')}</a><header class="site-header"><div class="header-inner"><a class="brand" href="{self.home_url}" aria-label="{self.t('민재 포트폴리오 홈')}">{brand}</a><nav aria-label="{self.t('주 메뉴')}"><a href="{self.home_url}#projects">{self.t('프로젝트')}</a><a href="{self.home_url}#about">{self.t('소개')}</a><a class="language-switch" href="{other_url}" lang="{other_lang}" hreflang="{other_lang}">{other_label}</a></nav></div></header>
+    <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css"><script src="/assets/app.js" defer></script></head>
+    <body><a class="skip-link" href="#main">{self.t('본문으로 이동')}</a><header class="site-header"><div class="header-inner"><a class="brand" href="{self.home_url}" aria-label="{self.t('권민재 포트폴리오 홈')}">{brand}</a><nav aria-label="{self.t('주 메뉴')}"><a href="{self.home_url}#projects">{self.t('프로젝트')}</a><a href="{self.home_url}#about">{self.t('소개')}</a><a class="language-switch" href="{other_url}" lang="{other_lang}" hreflang="{other_lang}">{other_label}</a></nav></div></header>
     {body}<footer class="site-footer"><div><a class="footer-name" href="{self.home_url}">Minjae Kwon</a><p>{self.t('프로젝트와 회고')}</p></div><div class="footer-meta"><span>{update_label}</span><a href="#top">{self.t('맨 위로')}</a></div></footer></body></html>'''
 
     def card(self, project, featured=False):
@@ -171,7 +174,7 @@ class Portfolio:
         body = f"""<main id="main">
         <section class="hero container" id="top">
             <div class="hero-copy">
-                <p class="eyebrow">{esc(self.site["displayName"])} &nbsp; / &nbsp; {self.t('서비스 기획 · 개발')}</p>
+                <p class="eyebrow">{self.t('서비스 기획 · 개발')}</p>
                 <h1>{headline}</h1>
                 <p class="intro">{esc(self.site['intro'])}</p>
                 <div class="resource-links">
