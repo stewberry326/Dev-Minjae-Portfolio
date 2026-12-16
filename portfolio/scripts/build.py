@@ -172,13 +172,10 @@ class Portfolio:
             {self.visual(project, priority=featured)}
             <div class="card-body">
                 <div class="card-topline">{' · '.join(meta)} {self.status(project)}</div>
-                <h3><a class="project-link" href="{link}">{title}</a></h3>
+                <h3><a class="project-link" href="{link}">{title}<span aria-hidden="true">&nbsp;›</span></a></h3>
                 <p class="card-description">{esc(project['cardSummary'])}</p>
                 <p class="tech-line">{esc(' · '.join(project['tech']))}</p>
-                <div class="card-bottom">
-                    <span class="read-link">{self.t('회고 읽기')} →</span>
-                    <div class="resource-links">{self.external_links(project['links'])}</div>
-                </div>
+                <div class="resource-links">{self.external_links(project['links'])}</div>
             </div>
         </article>"""
 
@@ -207,7 +204,7 @@ class Portfolio:
             </div>
         </section>
         <section class="projects-section container" id="projects">
-            <h2>{self.t('프로젝트')}</h2>
+            <h2>{self.t('프로젝트와 회고')}</h2>
             <div class="project-grid">{''.join(self.card(p, i == 0) for i, p in enumerate(self.projects))}</div>
         </section>
         <section class="about-section container" id="about">

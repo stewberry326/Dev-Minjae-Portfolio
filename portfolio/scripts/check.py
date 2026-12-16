@@ -36,6 +36,7 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         classes = attrs.get('class', '').split()
+        assert 'read-link' not in classes, f'Redundant card action: {self.path}'
         if tag == 'section' and 'hero' in classes:
             self.in_hero = True
         if 'status' in classes:
@@ -78,6 +79,8 @@ for locale in ('', 'en'):
         assert home.hero_links.count(ref) == 1, f'Check contact link: {home.path} {ref}'
     expected = [f'projects/{p["slug"]}/' for p in projects]
     assert home.project_links == expected, f'Check project order and count: {home.path}'
+    for ref in expected:
+        assert home.refs.count(ref) == 1, f'Duplicate case link: {home.path} {ref}'
     statuses = 0
     for project in projects:
         case = pages[OUT / locale / 'projects' / project['slug'] / 'index.html']
