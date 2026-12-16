@@ -2,105 +2,367 @@
   {
     "slug": "dyno",
     "name": "DYNO",
-    "category": "spatial",
     "platform": "Apple Vision Pro",
     "status": "Released on the App Store",
-    "headline": "Building a Vision Pro climb around each player’s reach",
+    "headline": "How far should the next hold be?",
     "cardTitle": "A climbing game for Vision Pro",
-    "description": "I led gameplay design on DYNO and built its core interactions in Unity. Players reach for virtual holds, and the game spaces those holds based on how far each player can reach.",
+    "description": "I led gameplay design and built the controls in Unity. With about two weeks until our showcase rehearsal, I used each player’s reach to set the distance between holds.",
     "cardSummary": "I designed a climb that spaces holds based on each player’s reach and built the controls in Unity.",
-    "teamRole": "We researched the concept together. Other teammates made the assets, and we released and updated the game as a team.",
-    "tech": ["Unity", "visionOS", "XR Interaction Toolkit"],
-    "question": "How far should the next hold be?",
-    "summary": "The same route can be easy for one player and out of reach for another. I made hold spacing depend on each player’s measured reach, then added rope grabs, jumps, and pickups to vary what players do with their hands.",
-    "pm": "I took the reach-and-grasp motion we saw in occupational therapy and gave it a goal in the game: get to the next hold.",
-    "dev": "When the game’s virtual hands got in the way of the SwiftUI pause menu, I hid them while the menu was open so players could use the headset’s native hand input.",
-    "facts": [["Experience", "Climbing inspired by rehabilitation exercises"], ["My role", "Gameplay design and implementation"], ["Timeline", "About two weeks to showcase rehearsal"]],
+    "tech": [
+      "Unity",
+      "visionOS",
+      "XR Interaction Toolkit"
+    ],
+    "facts": [
+      [
+        "Experience",
+        "Climbing inspired by rehabilitation exercises"
+      ],
+      [
+        "My role",
+        "Gameplay design and implementation"
+      ],
+      [
+        "Timeline",
+        "About two weeks to showcase rehearsal"
+      ]
+    ],
     "coverAlt": "DYNO gameplay showing the relationship between arm reach and hold placement",
-    "evidence": "The App Store listing shows the release and updates. The team repository includes my work on the tutorial, timer, and control sounds.",
     "sections": [
-      {"id":"context","label":"Context","title":"Why we chose climbing","body":["We visited a hospital to see how therapists work with stroke survivors who have weakness on one side of the body. In occupational therapy, we saw patients practice reaching and grasping.","We also watched people climb at an indoor gym. The next hold gave each reach an obvious goal. That was the part of climbing I wanted to bring into the game."]},
-      {"id":"decisions","label":"Game rules","title":"Giving players a route they can reach","body":["I used the player’s measured reach to space the holds. The measurement sets up the route.","I designed the tutorial so players can practice before the timed climb. They start the three-minute timer themselves by touching a miniature mountain."]},
-      {"id":"iteration","label":"Testing and changes","title":"What changed after I played it in the headset","body":[],"changes":[{"before":"A moving wall filled my view and made me dizzy","decision":"Keep the background still and move only the rock near the floating island.","checked":"When I tried it again, I felt less dizzy."},{"before":"Virtual hands appeared beneath the SwiftUI pause menu and made buttons hard to use","decision":"Hide the game's virtual hands while the menu is open and use native Vision Pro hand input."},{"before":"We heard that the wall felt too close at the start","decision":"Open with a clear view and let the rock rise into place.","checked":"I didn’t record reactions to this change separately."}],"media":{"key":"dyno-comparison","alt":"DYNO gameplay before and after changes to the moving rock and background"}},
-      {"id":"implementation","label":"Building the controls","title":"What I decided and where I used AI","body":["I decided how the tutorial ended, when the timer started, and which sounds played when players grabbed with both hands or prepared to jump. I used a coding agent to draft and revise Unity code, then tried the controls and scene changes in the headset."],"ownership":[["My decisions","Rules, controls, difficulty, and scene motion"],["Coding agent","Drafting and revising Unity code"],["My testing","Playing the climb and checking input and visibility in the headset"],["Team work","Research, assets, release, and updates"]]},
-      {"id":"reflection","label":"Next playtest","title":"Can players start the climb on their own?","body":["We had about two weeks until the showcase rehearsal. In the next playtest, I’d watch whether players grab the first hold without help after the tutorial and note which scene changes, if any, make them uncomfortable."],"limit":"Therapists reviewed the prototype. The motion changes felt better to me on Vision Pro. We didn’t measure rehabilitation outcomes."}
-    ]
+      {
+        "id": "context",
+        "label": "Context",
+        "title": "Why we chose climbing",
+        "body": [
+          "We visited a hospital to see how therapists work with stroke survivors who have weakness on one side of the body. In occupational therapy, we saw patients practice reaching and grasping.",
+          "We also watched people climb at an indoor gym. The next hold gave each reach an obvious goal. That was the part of climbing I wanted to bring into the game."
+        ]
+      },
+      {
+        "id": "decisions",
+        "label": "Game rules",
+        "title": "Giving players a route they can reach",
+        "body": [
+          "The same route could be easy for one person and out of reach for another. I used each player’s measured reach to space the holds and added rope grabs, jumps, and pickups to vary the movements.",
+          "I designed the tutorial so players can practice before the timed climb. They start the three-minute timer themselves by touching a miniature mountain."
+        ]
+      },
+      {
+        "id": "iteration",
+        "label": "Testing and changes",
+        "title": "What changed after I played it in the headset",
+        "body": [],
+        "changes": [
+          {
+            "before": "A moving wall filled my view and made me dizzy",
+            "decision": "Keep the background still and move only the rock near the floating island.",
+            "checked": "When I tried it again, I felt less dizzy."
+          },
+          {
+            "before": "Virtual hands appeared beneath the SwiftUI pause menu and made buttons hard to use",
+            "decision": "Hide the game's virtual hands while the menu is open and use native Vision Pro hand input."
+          },
+          {
+            "before": "We heard that the wall felt too close at the start",
+            "decision": "Open with a clear view and let the rock rise into place.",
+            "checked": "I didn’t record reactions to this change separately."
+          }
+        ],
+        "media": {
+          "key": "dyno-comparison",
+          "alt": "DYNO gameplay before and after changes to the moving rock and background"
+        }
+      },
+      {
+        "id": "implementation",
+        "label": "Building the controls",
+        "title": "What I decided and where I used AI",
+        "body": [
+          "I decided how the tutorial ended, when the timer started, and which sounds played when players grabbed with both hands or prepared to jump. I used a coding agent to draft and revise Unity code, then tried the controls and scene changes in the headset."
+        ],
+        "ownership": [
+          [
+            "My decisions",
+            "Rules, controls, difficulty, and scene motion"
+          ],
+          [
+            "Coding agent",
+            "Drafting and revising Unity code"
+          ],
+          [
+            "My testing",
+            "Playing the climb and checking input and visibility in the headset"
+          ],
+          [
+            "Team work",
+            "Research, assets, release, and updates"
+          ]
+        ]
+      },
+      {
+        "id": "reflection",
+        "label": "Next playtest",
+        "title": "Can players start the climb on their own?",
+        "body": [
+          "We released DYNO on the App Store and shipped updates. In the next playtest, I’d watch whether players grab the first hold without help after the tutorial and note which scene changes make them uncomfortable."
+        ],
+        "limit": "Therapists reviewed the prototype. The motion changes felt better to me on Vision Pro. We didn’t measure rehabilitation outcomes."
+      }
+    ],
+    "videoLabel": "Showcase trailer",
+    "videoCaption": "We made this trailer so visitors walking past our showcase booth could see how the game works in a few seconds."
   },
   {
     "slug": "mogapa",
     "name": "Mogapa",
-    "category": "communication",
     "platform": "iOS and web prototype",
     "status": "Released on iOS",
-    "headline": "A speech aid for when talking is difficult",
+    "headline": "When the listener misses a message",
     "cardTitle": "An app that reads typed messages aloud",
-    "description": "Mogapa reads typed messages aloud on iOS. I built the web prototype we used to try a conversation and implemented the Quick Speak screen in the app.",
-    "cardSummary": "I built a web prototype so our team could try a conversation without speaking. I implemented Quick Speak, the typing screen, in the iOS app.",
-    "teamRole": "I built the web prototype and iOS screens. Teammates worked on speech playback, message history, and clearing the input in the released app.",
-    "tech": ["Swift", "SwiftUI", "AI-assisted prototyping"],
-    "question": "What happens when the listener misses a message?",
-    "summary": "In our team role-play, the person typing had to enter the whole message again. I changed the prototype so they could replay recent messages and start typing the next one with an empty field.",
-    "pm": "I asked everyone to write down who they wanted to design for and why before we discussed it. We agreed to focus on situations where speaking is temporarily difficult.",
-    "dev": "I used AI to build the first web prototype, then implemented Quick Speak and the phrase and category screens in SwiftUI.",
-    "facts": [["Team", "Six people"], ["My role", "Web prototype and iOS screens"], ["Testing", "Internal role-play"]],
+    "description": "I built a web prototype that reads messages aloud. In a role-play with my team, we found that repeating a sentence meant typing it twice. I added replay to the prototype and built the Quick Speak screen on iOS.",
+    "cardSummary": "I built a web prototype and an iOS screen for speaking through typed messages. A team role-play led us to add replay.",
+    "tech": [
+      "Swift",
+      "SwiftUI",
+      "AI-assisted prototyping"
+    ],
+    "facts": [
+      [
+        "Team",
+        "Six people"
+      ],
+      [
+        "My role",
+        "Web prototype and iOS screens"
+      ],
+      [
+        "Testing",
+        "Internal role-play"
+      ]
+    ],
     "coverAlt": "The Quick Speak screen in Mogapa",
-    "evidence": "The team repository includes my work on Quick Speak and the phrase and category screens.",
     "sections": [
-      {"id":"context","label":"Scope","title":"Choosing whom to design for","body":["We initially considered people with persistent speech difficulties. In the time we had, it would have been hard to meet them repeatedly and understand what was missing from the tools they already used.","I looked at existing tools and what we could build. I asked everyone to write down their preferred audience and their reasons in Miro. That gave us something concrete to discuss before the team chose to focus on temporary difficulty speaking."]},
-      {"id":"prototype","label":"Prototype","title":"Trying a conversation without speaking","body":["I gathered the features the team wanted to try and used AI to build a web prototype. The six of us took turns in pairs. One person typed messages and played them aloud while the others watched and took notes."],"media":{"key":"mogapa-flow","alt":"Typing and replaying recent messages in Mogapa's web prototype and iOS app"}},
-      {"id":"iteration","label":"What changed","title":"Making it easier to repeat a message","body":[],"changes":[{"before":"The last message stayed in the text field after playback","decision":"Clear the field after playing the message.","checked":"The team included automatic clearing in the iOS release."},{"before":"If the listener missed a message, we had to type it again","decision":"Keep recent messages available for replay.","checked":"Teammates said the updated prototype took fewer steps. We didn’t count them."}],"ownership":[["My work","Web prototype, Quick Speak, phrase and category screens"],["Team contribution","Recent-message storage, text-to-speech, and clearing the field in the released app"],["AI assistance","Building the web prototype"],["Testing scope","Internal role-play and observation"]]},
-      {"id":"reflection","label":"Release and follow-up","title":"What shipped and what I’d test next","body":["The team brought both changes into the iOS app. I’d run the same conversation tasks before and after those changes with people who sometimes have difficulty speaking, and watch where they pause or need help."],"limit":"Our observations came from a role-play among teammates. We didn’t test with the people we designed for or measure what changed after launch."}
+      {
+        "id": "context",
+        "label": "Scope",
+        "title": "Choosing whom to design for",
+        "body": [
+          "We initially considered people with persistent speech difficulties. In the time we had, it would have been hard to meet them repeatedly and understand what was missing from the tools they already used.",
+          "I looked at existing tools and what we could build. I asked everyone to write down their preferred audience and their reasons in Miro. That gave us something concrete to discuss before the team chose to focus on temporary difficulty speaking."
+        ]
+      },
+      {
+        "id": "prototype",
+        "label": "Prototype",
+        "title": "Trying a conversation without speaking",
+        "body": [
+          "I gathered the features the team wanted to try and used AI to build a web prototype. The six of us took turns in pairs. One person typed messages and played them aloud while the others watched and took notes."
+        ],
+        "media": {
+          "key": "mogapa-flow",
+          "alt": "Typing and replaying recent messages in Mogapa's web prototype and iOS app"
+        }
+      },
+      {
+        "id": "iteration",
+        "label": "What changed",
+        "title": "Making it easier to repeat a message",
+        "body": [],
+        "changes": [
+          {
+            "before": "The last message stayed in the text field after playback",
+            "decision": "Clear the field after playing the message.",
+            "checked": "The team included automatic clearing in the iOS release."
+          },
+          {
+            "before": "If the listener missed a message, we had to type it again",
+            "decision": "Keep recent messages available for replay.",
+            "checked": "Teammates said the updated prototype took fewer steps. We didn’t count them."
+          }
+        ],
+        "ownership": [
+          [
+            "My work",
+            "Web prototype, Quick Speak, phrase and category screens"
+          ],
+          [
+            "Team contribution",
+            "Recent-message storage, text-to-speech, and clearing the field in the released app"
+          ],
+          [
+            "AI assistance",
+            "Building the web prototype"
+          ],
+          [
+            "Testing scope",
+            "Internal role-play and observation"
+          ]
+        ]
+      },
+      {
+        "id": "reflection",
+        "label": "Release and follow-up",
+        "title": "What shipped and what I’d test next",
+        "body": [
+          "The team brought both changes into the iOS app. I’d run the same conversation tasks before and after those changes with people who sometimes have difficulty speaking, and watch where they pause or need help."
+        ],
+        "limit": "Our observations came from a role-play among teammates. We didn’t test with the people we designed for or measure what changed after launch."
+      }
     ]
   },
   {
     "slug": "ovo",
     "name": "OVO",
-    "category": "spatial",
     "platform": "visionOS",
     "status": "Released on visionOS",
-    "headline": "Debugging a gesture-controlled character on Vision Pro",
+    "headline": "Tracking down a drifting character",
     "cardTitle": "A character that responds to hand gestures",
-    "description": "OVO is a virtual creature that approaches when you gesture and reacts to touch. I built its animations and behavior in RealityKit and wrote a debug console to reproduce glitches before gesture controls were ready.",
-    "cardSummary": "I built the character’s animations and wrote a debug console to reproduce glitches before gesture controls were ready.",
-    "teamRole": "Teammates contributed gesture tracking and spatial setup. We integrated the interactions together.",
-    "tech": ["Swift", "RealityKit", "visionOS"],
-    "question": "Why did the character drift when it started moving?",
-    "summary": "OVO bobbed at different speeds when it was still and when it moved. The animations could overlap during a transition and push it away from its intended height. I built a console so I could trigger those transitions with a button and reproduce the drift.",
-    "pm": "With limited time, we focused on two interactions: call the creature over with a gesture, then touch it once it’s close.",
-    "dev": "I split the animations across RealityKit entities and added run IDs and cancellation checks so an older movement task couldn’t overwrite the latest state.",
-    "facts": [["Team", "Five people"], ["My role", "Character behavior, animation, and debug console"], ["Testing", "Simulator and Vision Pro"]],
+    "description": "I wrote the animations for a creature that responds to hand gestures. While my teammates worked on gesture controls, I built a console to reproduce a bug that made the creature drift.",
+    "cardSummary": "I animated the character and built a console to reproduce a movement bug before gesture controls were ready.",
+    "tech": [
+      "Swift",
+      "RealityKit",
+      "visionOS"
+    ],
+    "facts": [
+      [
+        "Team",
+        "Five people"
+      ],
+      [
+        "My role",
+        "Character behavior, animation, and debug console"
+      ],
+      [
+        "Testing",
+        "Simulator and Vision Pro"
+      ]
+    ],
     "coverAlt": "OVO character and spatial interaction",
-    "evidence": "The team repository shows how I changed the movement and hovering code over successive revisions.",
     "sections": [
-      {"id":"context","label":"Concept","title":"Calling a character over with a gesture","body":["As a team, we wanted something that made sense on Vision Pro: a creature you could call over and touch in the space around you.","I helped plan that interaction and took on the character’s movement and animation. Teammates handled hand tracking and placing the character in the room."]},
-      {"id":"implementation","label":"Animation design","title":"Keeping one animation from fighting another","body":["I split the character’s behavior across parent and child entities in RealityKit so hovering, moving, and reacting could run together.","In one revision, I stopped the old hover animation before starting a new one from the current position. In a separate movement change, I used run IDs and cancellation checks to stop outdated tasks from writing to a newer state."]},
-      {"id":"verification","label":"Debugging and testing","title":"Reproducing the drift with a button","body":["While teammates worked on hand gestures, I built a console with buttons to change direction, move, and play animations. Pressing them in quick succession let me reproduce the drift in position and facing direction.","I asked AI to diagram the animation flow so I could trace where the states overlapped. After making changes, I repeated the button presses in the simulator. Once the gestures were connected, I tried the same transitions on Vision Pro and didn’t see the drift in those checks."],"media":{"key":"ovo-debug","alt":"The OVO debug console used to switch character states"},"ownership":[["My work","Behaviors, animations, debug console, and some settings and sound effects"],["Joint work","Integrating hand gestures with character behavior"],["AI assistance","Learning the implementation, exploring alternatives, and tracing the flow"],["My testing","Repeated simulator inputs and integrated tests on Vision Pro"]]},
-      {"id":"reflection","label":"What I’d record next time","title":"Keeping a record of the inputs that trigger a bug","body":["We released OVO on visionOS. The console let me debug while the team was still building gesture input. Next time I’d save the exact sequence of button presses and the build I used. Looking back through the commits, I couldn’t always tell which change fixed which symptom."],"limit":"I checked the transitions manually in the simulator and on Vision Pro. I didn’t keep a count of the runs."}
-    ]
+      {
+        "id": "context",
+        "label": "Concept",
+        "title": "Calling a character over with a gesture",
+        "body": [
+          "As a team, we wanted something that made sense on Vision Pro: a creature you could call over and touch in the space around you.",
+          "I helped plan that interaction and took on the character’s movement and animation. Teammates handled hand tracking and placing the character in the room."
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Animation design",
+        "title": "Keeping one animation from fighting another",
+        "body": [
+          "The creature bobbed at different speeds when idle and moving. When the two animations overlapped, it drifted away from its intended height.",
+          "I split the character’s behavior across parent and child entities in RealityKit so hovering, moving, and reacting could run together.",
+          "In one revision, I stopped the old hover animation before starting a new one from the current position. In a separate movement change, I used run IDs and cancellation checks to stop outdated tasks from writing to a newer state."
+        ]
+      },
+      {
+        "id": "verification",
+        "label": "Debugging and testing",
+        "title": "Reproducing the drift with a button",
+        "body": [
+          "While teammates worked on hand gestures, I built a console with buttons to change direction, move, and play animations. Pressing them in quick succession let me reproduce the drift in position and facing direction.",
+          "I asked AI to diagram the animation flow so I could trace where the states overlapped. After making changes, I repeated the button presses in the simulator. Once the gestures were connected, I tried the same transitions on Vision Pro and didn’t see the drift in those checks."
+        ],
+        "media": {
+          "key": "ovo-debug",
+          "alt": "The OVO debug console used to switch character states"
+        },
+        "ownership": [
+          [
+            "My work",
+            "Behaviors, animations, debug console, and some settings and sound effects"
+          ],
+          [
+            "Joint work",
+            "Integrating hand gestures with character behavior"
+          ],
+          [
+            "AI assistance",
+            "Learning the implementation, exploring alternatives, and tracing the flow"
+          ],
+          [
+            "My testing",
+            "Repeated simulator inputs and integrated tests on Vision Pro"
+          ]
+        ]
+      },
+      {
+        "id": "reflection",
+        "label": "What I’d record next time",
+        "title": "Keeping a record of the inputs that trigger a bug",
+        "body": [
+          "We released OVO on visionOS. The console let me debug while the team was still building gesture input. Next time I’d save the exact sequence of button presses and the build I used. Looking back through the commits, I couldn’t always tell which change fixed which symptom."
+        ],
+        "limit": "I checked the transitions manually in the simulator and on Vision Pro. I didn’t keep a count of the runs."
+      }
+    ],
+    "videoLabel": "App demo",
+    "videoCaption": "A demonstration of OVO on Apple Vision Pro."
   },
   {
     "slug": "jellyfish",
     "name": "Jellyfish Forecast Map",
-    "category": "data",
     "platform": "JUNCTION X KOREA 2026",
     "status": "Hackathon submission",
-    "headline": "A map for comparing jellyfish forecasts by beach",
+    "headline": "Comparing jellyfish forecasts by beach",
     "cardTitle": "Jellyfish Forecast Map",
-    "description": "I built the first screen of our hackathon app: a map where swimmers could compare predicted jellyfish sightings by beach. I also helped the team design the forecasting model using public data.",
-    "cardSummary": "I helped design the forecast and built the map so swimmers could compare several beaches on one screen.",
-    "teamRole": "We planned the app and developed the model together. I did most of my implementation work on the map.",
-    "tech": ["Public data", "Forecasting model", "Map UI"],
-    "question": "What would someone want to know before choosing a beach?",
-    "summary": "Weekly reports told us where jellyfish had been spotted. We wanted to show what someone planning a swim might expect at different beaches. I put the forecasts on the opening screen so they could compare locations at a glance.",
-    "pm": "The map opens on the comparison swimmers came for: the forecast at each beach.",
-    "dev": "I built the map to show the forecast by beach and how predicted jellyfish movement might change over time.",
-    "facts": [["My role", "Main map screen and input on model design"], ["Map data", "Model forecasts"], ["Data sources", "Public data"]],
+    "description": "I helped design the forecasting model and built the main map for our hackathon submission. Swimmers could compare predicted sightings across beaches as soon as they opened the app.",
+    "cardSummary": "I helped design the forecasting model and built a map to compare predicted sightings across beaches.",
+    "tech": [
+      "Public data",
+      "Forecasting model",
+      "Map UI"
+    ],
+    "facts": [
+      [
+        "My role",
+        "Main map screen and input on model design"
+      ],
+      [
+        "Map data",
+        "Model forecasts"
+      ],
+      [
+        "Data sources",
+        "Public data"
+      ]
+    ],
     "coverAlt": "The app's main map showing predicted jellyfish sightings",
-    "evidence": "We considered several public data sources. The final list of model inputs still needs to be checked against the project files.",
     "sections": [
-      {"id":"context","label":"Context","title":"Why we started from weekly reports","body":["Reports of jellyfish at local swimming beaches gave us a problem to work on. The weekly reports looked back at sightings, while someone picking a beach wanted to know what they might encounter.","We looked at public data including past sighting reports, water temperature, tides, waves, and weather while designing the model."]},
-      {"id":"implementation","label":"Map design","title":"Putting the forecast on the opening screen","body":["I built the first screen around the map. It shows predicted sightings by beach and possible movement over time."],"media":{"key":"jellyfish-map","alt":"The main map showing predicted jellyfish sightings by beach"}},
-      {"id":"reflection","label":"Submission and next steps","title":"Making it clearer what the map predicts","body":["We submitted the app at the hackathon. If I returned to the map, I’d show when the input data was collected, how far ahead the forecast looks, and how uncertain each prediction is.","We didn’t validate the forecasts during the hackathon. The map shows model predictions and can’t tell swimmers whether a beach is safe."]}
+      {
+        "id": "context",
+        "label": "Context",
+        "title": "Why we started from weekly reports",
+        "body": [
+          "Reports of jellyfish at local swimming beaches gave us a problem to work on. The weekly reports looked back at sightings, while someone picking a beach wanted to know what they might encounter.",
+          "We considered water temperature, weekly sightings, tides, waves, and weather. I haven’t verified which of these made it into the final model."
+        ]
+      },
+      {
+        "id": "implementation",
+        "label": "Map design",
+        "title": "Putting the forecast on the opening screen",
+        "body": [
+          "I built the first screen around the map. It shows predicted sightings by beach and possible movement over time."
+        ],
+        "media": {
+          "key": "jellyfish-map",
+          "alt": "The main map showing predicted jellyfish sightings by beach"
+        }
+      },
+      {
+        "id": "reflection",
+        "label": "Submission and next steps",
+        "title": "Making it clearer what the map predicts",
+        "body": [
+          "We submitted the app at the hackathon. If I returned to the map, I’d show when the input data was collected, how far ahead the forecast looks, and how uncertain each prediction is.",
+          "We didn’t validate the forecasts during the hackathon. The map shows model predictions and can’t tell swimmers whether a beach is safe."
+        ]
+      }
     ]
   }
 ]

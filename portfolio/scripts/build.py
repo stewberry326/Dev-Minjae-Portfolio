@@ -74,16 +74,41 @@ class Portfolio:
             return ''
         return f'<span class="status">{esc(project["status"])}</span>'
 
-    def visual(self, project, detail=False):
-        real = image_path(project['slug'] + '-cover')
-        diagram_dir = 'assets/en' if self.lang == 'en' else 'assets'
-        src = real or f'{diagram_dir}/{project["slug"]}.svg'
-        name = project['name']
-        diagram_alt = f'{name} concept diagram.' if self.lang == 'en' else f'{name}의 경험 구조를 설명하는 도식. 실제 앱 화면이 아닙니다.'
-        alt = project['coverAlt'] if real else diagram_alt
-        kind = self.t('실제 프로젝트 화면' if real else '경험 구조 도식 · 실제 앱 화면 아님')
-        loading = 'fetchpriority="high"' if detail else 'loading="lazy"'
-        return f'<figure class="project-visual {esc(project["slug"])}"><img src="/{esc(src)}" alt="{esc(alt)}" width="960" height="600" {loading}><figcaption>{kind}</figcaption></figure>'
+    def video_id(self, slug):
+        if not (ROOT / f'assets/projects/{slug}-cover.mp4').is_file():
+            return self.site['videos'].get(slug)
+
+    def visual(self, project, detail=False, priority=False):
+        slug = project['slug']
+        cover = image_path(slug + '-cover')
+        local_video = f'assets/projects/{slug}-cover.mp4'
+        youtube = self.video_id(slug)
+        label = esc(project.get('videoLabel', self.t('프로젝트 영상')))
+        if detail and (ROOT / local_video).is_file():
+            poster = f' poster="/{cover}"' if cover else ''
+            return f'<video class="project-video" src="/{local_video}" controls playsinline preload="metadata" aria-label="{label}"{poster}></video>'
+        if detail and youtube:
+            caption = esc(project['videoCaption'])
+            return f"""<figure class="video-frame">
+                <iframe src="https://www.youtube-nocookie.com/embed/{youtube}?playsinline=1"
+                    title="{esc(project['name'])} · {label}" allowfullscreen
+                    referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture"></iframe>
+                <figcaption><a href="https://youtu.be/{youtube}" target="_blank" rel="noopener noreferrer">{label} ↗</a> {caption}</figcaption>
+            </figure>"""
+        if cover:
+            src = '/' + cover
+            alt = project['coverAlt']
+        elif youtube:
+            src = f'https://i.ytimg.com/vi/{youtube}/maxresdefault.jpg'
+            alt = project['name'] + ' · ' + project['videoLabel']
+        else:
+            src = '/assets/' + ('en/' if self.lang == 'en' else '') + slug + '.svg'
+            alt = project['name'] + ' · ' + self.t('개념도')
+        loading = 'fetchpriority="high"' if priority or detail else 'loading="lazy"'
+        caption = ''
+        if detail and not cover and not youtube:
+            caption = f'<figcaption>{self.t("개념도")}</figcaption>'
+        return f'<figure class="project-visual {slug}"><img src="{src}" alt="{esc(alt)}" width="960" height="540" {loading}>{caption}</figure>'
 
     def shell(self, title, description, body, path='', article=False, not_found=False):
         other_root = '/en/' if self.lang == 'ko' else '/'
@@ -101,9 +126,7 @@ class Portfolio:
                 f'<link rel="alternate" hreflang="en" href="{esc(self.base + en_path)}">'
                 f'<link rel="alternate" hreflang="x-default" href="{esc(self.base + ko_path)}">'
             )
-        brand = '<span class="brand-primary">Minjae Kwon</span>' if self.lang == 'en' else (
-            '<span class="brand-primary">민재</span><span class="brand-sub" lang="en">Minjae Kwon</span>'
-        )
+        brand = '<img src="/assets/favicon.svg" width="36" height="36" alt="" aria-hidden="true">'
         updated = esc(self.site['updated'])
         update_label = f'Updated {updated}' if self.lang == 'en' else f'{updated} 업데이트'
         return f'''<!doctype html>
@@ -111,41 +134,61 @@ class Portfolio:
     <title>{esc(title)}</title><meta name="description" content="{esc(description)}"><meta name="theme-color" content="#fcfcfd">
     <meta property="og:type" content="{'article' if article else 'website'}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:locale" content="{locale}"><meta property="og:locale:alternate" content="{other_locale}">{metadata}
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css"><script src="/assets/app.js" defer></script></head>
-    <body><a class="skip-link" href="#main">{self.t('본문으로 이동')}</a><header class="site-header"><div class="header-inner"><a class="brand" href="{self.home_url}" aria-label="{self.t('민재 포트폴리오 홈')}">{brand}</a><nav aria-label="{self.t('주 메뉴')}"><a href="{self.home_url}#projects">{self.t('프로젝트')}</a><a href="{self.home_url}#approach">{self.t('만드는 방식')}</a><a href="{self.home_url}#about">{self.t('소개')}</a><a class="language-switch" href="{other_url}" lang="{other_lang}" hreflang="{other_lang}">{other_label}</a></nav></div></header>
+    <body><a class="skip-link" href="#main">{self.t('본문으로 이동')}</a><header class="site-header"><div class="header-inner"><a class="brand" href="{self.home_url}" aria-label="{self.t('민재 포트폴리오 홈')}">{brand}</a><nav aria-label="{self.t('주 메뉴')}"><a href="{self.home_url}#projects">{self.t('프로젝트')}</a><a href="{self.home_url}#about">{self.t('소개')}</a><a class="language-switch" href="{other_url}" lang="{other_lang}" hreflang="{other_lang}">{other_label}</a></nav></div></header>
     {body}<footer class="site-footer"><div><a class="footer-name" href="{self.home_url}">Minjae Kwon</a><p>{self.t('프로젝트와 회고')}</p></div><div class="footer-meta"><span>{update_label}</span><a href="#top">{self.t('맨 위로')}</a></div></footer></body></html>'''
 
     def card(self, project, featured=False):
-        title = project.get('cardTitle', project['name'])
-        summary = project.get('cardSummary', project['description'])
+        title = esc(project['cardTitle'])
+        name = esc(project['name'])
+        meta = [name] if name != title else []
+        if not self.video_id(project['slug']) and not image_path(project['slug'] + '-cover'):
+            meta.append(self.t('개념도'))
         link = f'projects/{project["slug"]}/'
-        link_label = self.t('대표 프로젝트 읽기' if featured else '프로젝트 읽기')
-        links = self.external_links(project['links'])
-        resources = f'<div class="resource-links">{links}</div>' if links else ''
-        name = f'<span class="platform">{esc(project["name"])}</span>' if project['name'] != title else ''
-        return f'''<article class="project-card {'featured' if featured else ''}" data-category="{project['category']}">
-    {self.visual(project, detail=featured)}
-    <div class="card-body">
-    <h3>{esc(title)}</h3>
-    <div class="card-topline">{name}{self.status(project)}</div>
-    <p class="card-description">{esc(summary)}</p>
-    <div class="card-bottom"><a class="text-link project-link" href="{link}">{link_label}<span class="sr-only">: {esc(title)}</span></a>{resources}</div></div></article>'''
+        return f"""<article class="project-card {'featured' if featured else ''}">
+            {self.visual(project, priority=featured)}
+            <div class="card-body">
+                <div class="card-topline">{' · '.join(meta)} {self.status(project)}</div>
+                <h3><a class="project-link" href="{link}">{title}</a></h3>
+                <p class="card-description">{esc(project['cardSummary'])}</p>
+                <p class="tech-line">{esc(' · '.join(project['tech']))}</p>
+                <div class="card-bottom">
+                    <span class="read-link">{self.t('회고 읽기')} →</span>
+                    <div class="resource-links">{self.external_links(project['links'])}</div>
+                </div>
+            </div>
+        </article>"""
 
     def home(self):
         headline = '<br>'.join(esc(line) for line in self.site['headline'])
-        portrait_path = image_path('profile', 'assets')
-        if portrait_path:
-            portrait = f"""<img class="profile-photo" src="/{esc(portrait_path)}" alt="{self.t('권민재의 프로필 사진')}" width="240" height="240" loading="lazy">"""
-        else:
-            portrait = '<div class="profile-photo profile-placeholder" aria-hidden="true">MK</div>'
-        body = f'''<main id="main"><section class="hero container" id="top"><h1>{headline}</h1><div class="hero-copy"><p>{esc(self.site['intro'])}</p><a class="text-link hero-link" href="#projects">{self.t('프로젝트 보기')}</a></div></section>
-    <section class="projects-section container" id="projects"><div class="section-heading"><h2>{self.t('프로젝트')}</h2></div>
-    <div class="filters" role="group" aria-label="{self.t('프로젝트 주제 필터')}" hidden><button type="button" data-filter="all" aria-pressed="true">{self.t('전체')}</button><button type="button" data-filter="spatial" aria-pressed="false">{self.t('공간 경험')}</button><button type="button" data-filter="communication" aria-pressed="false">{self.t('소통 경험')}</button><button type="button" data-filter="data" aria-pressed="false">{self.t('데이터 경험')}</button></div><p class="sr-only" id="filter-status" aria-live="polite"></p>
-    <div class="project-grid">{''.join(self.card(p, i == 0) for i, p in enumerate(self.projects))}</div></section>
-    <section class="approach-section container" id="approach"><div class="approach-heading"><h2>{self.t('만들면서')}<br>{self.t('바꾼 것들')}</h2></div><div class="approach-list">
-    <article><h3><a href="projects/dyno/#iteration">{self.t('움직이는 벽 때문에 어지러웠을 때')}</a></h3><p>{self.t('큰 벽이 시야를 채운 채 움직이자 어지러웠습니다. 배경을 고정하고 바위만 움직이도록 바꾼 뒤, Vision Pro를 쓰고 다시 확인했습니다.')}</p></article>
-    <article><h3><a href="projects/mogapa/#iteration">{self.t('같은 말을 다시 입력해야 했을 때')}</a></h3><p>{self.t('모의 대화 중 상대가 놓친 문장을 다시 입력해야 했습니다. 최근 문구를 남겨 재생할 수 있게 시제품을 바꿨고, 팀이 출시 앱에 반영했습니다.')}</p></article>
-    <article><h3><a href="projects/ovo/#verification">{self.t('손짓으로 조작하는 기능이 준비되기 전')}</a></h3><p>{self.t('캐릭터 움직임을 버튼으로 바꿔 볼 수 있는 도구를 만들었습니다. 버튼을 여러 번 눌러 오류를 재현하고, 손짓을 연결한 뒤에는 실제 기기에서도 확인했습니다.')}</p></article></div></section>
-    <section class="about-section container" id="about">{portrait}<div class="about-copy"><h2>{self.t('소개')}</h2><p>{esc(self.site['about'])}</p><div class="resource-links">{self.external_links(self.site['links'])}</div></div></section></main>'''
+        portrait = ''
+        if photo := image_path('profile', 'assets'):
+            portrait = f"""<img class="profile-photo" src="/{photo}" alt="{self.t('권민재의 프로필 사진')}" width="240" height="240">"""
+        resume = ''
+        if (ROOT / 'assets/resume.pdf').is_file():
+            resume = f"""<a class="text-link" href="/assets/resume.pdf">{self.t('이력서')} ↗</a>"""
+        activities = ''.join(f'<li><time>{esc(date)}</time>{esc(event)}</li>' for date, event in self.site['activities'])
+        email = esc(self.site['email'])
+        body = f"""<main id="main">
+        <section class="hero container" id="top">
+            <div class="hero-copy">
+                <p class="eyebrow">{esc(self.site["displayName"])} &nbsp; / &nbsp; {self.t('서비스 기획 · 개발')}</p>
+                <h1>{headline}</h1>
+                <p class="intro">{esc(self.site['intro'])}</p>
+                <div class="resource-links">
+                    <a class="text-link" href="mailto:{email}">{email}</a>
+                    {self.external_links(self.site['links'])}{resume}
+                </div>
+            </div>{portrait}
+        </section>
+        <section class="projects-section container" id="projects">
+            <h2>{self.t('프로젝트')}</h2>
+            <div class="project-grid">{''.join(self.card(p, i == 0) for i, p in enumerate(self.projects))}</div>
+        </section>
+        <section class="about-section container" id="about">
+            <div><h2>{self.t('소개')}</h2><p>{esc(self.site['about'])}</p></div>
+            <div><h2>{self.t('활동')}</h2><ul>{activities}</ul>
+            <p class="tech-line">Swift · SwiftUI · RealityKit · Unity · GitHub · Miro</p></div>
+        </section></main>"""
         return self.shell(self.site['title'], self.site['description'], body)
 
     def section_html(self, section):
@@ -164,8 +207,12 @@ class Portfolio:
                 )
             content += '</div>'
         if media := section.get('media'):
-            if real := image_path(media['key']):
-                content += f'<figure class="evidence-media"><img src="/{esc(real)}" alt="{esc(media["alt"])}" loading="lazy"><figcaption>{esc(media["alt"])}</figcaption></figure>'
+            key = media['key']
+            alt = esc(media['alt'])
+            if (ROOT / f'assets/projects/{key}.mp4').is_file():
+                content += f'<video class="evidence-media" controls playsinline preload="metadata" aria-label="{alt}" src="/assets/projects/{key}.mp4"></video>'
+            elif real := image_path(key):
+                content += f'<figure class="evidence-media"><img src="/{esc(real)}" alt="{alt}" loading="lazy"></figure>'
         if section.get('ownership'):
             content += '<dl class="ownership">' + ''.join(f'<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>' for a,b in section['ownership']) + '</dl>'
         if section.get('limit'):
@@ -175,11 +222,33 @@ class Portfolio:
     def detail(self, project, index):
         related = self.projects[(index + 1) % len(self.projects)]
         toc = ''.join(f'<a href="#{s["id"]}">{esc(s["label"])}</a>' for s in project['sections'])
-        body = f'''<main id="main"><div class="case-intro container" id="top"><a class="back-link" href="{self.home_url}#projects">{self.t('전체 프로젝트')}</a><div class="case-topline"><p class="case-name">{esc(project['name'])}</p><span class="platform">{esc(project['platform'])}</span>{self.status(project)}</div><h1>{esc(project['headline']).replace(chr(10), '<br> ')}</h1><p class="case-deck">{esc(project['description'])}</p><div class="case-actions">{self.external_links(project['links'])}<button type="button" class="button secondary print-button" hidden>{self.t('인쇄 / PDF 저장')}</button></div>
-    <dl class="fact-grid">{''.join(f'<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>' for a,b in project['facts'])}</dl></div>
-    <div class="case-layout container"><aside class="case-sidebar"><p class="sidebar-heading">{self.t('이 글에서')}</p><nav aria-label="{self.t('사례 목차')}"><a href="#summary">{self.t('한눈에 보기')}</a>{toc}</nav><div class="sidebar-tech"><p>{self.t('사용 기술·작업 맥락')}</p><div class="chips">{chips(project['tech'])}</div></div></aside><article class="case-story"><section class="summary-section" id="summary"><h2>{esc(project['question'])}</h2><p>{esc(project['summary'])}</p><div class="perspectives"><div><span>{self.t('PM 관점')}</span><p>{esc(project['pm'])}</p></div><div><span>{self.t('개발 관점')}</span><p>{esc(project['dev'])}</p></div></div><p class="team-note"><strong>{self.t('기여 구분')}</strong> {esc(project['teamRole'])}</p>{self.visual(project)}</section>
-    {''.join(self.section_html(s) for s in project['sections'])}<section class="evidence-section"><h2 class="evidence-title">{self.t('근거와 자료')}</h2><p>{esc(project['evidence'])}</p></section></article></div>
-    <section class="next-project container"><div><h2>{self.t('다음 프로젝트')}: {esc(related['name'])}</h2><p>{esc(related['question'])}</p></div><a class="button primary" href="../{related['slug']}/">{self.t('사례 읽기')}</a></section></main>'''
+        facts = ''.join(f'<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>' for a, b in project['facts'])
+        body = f"""<main id="main"><div class="case-intro container" id="top">
+            <a class="back-link" href="{self.home_url}#projects">← {self.t('전체 프로젝트')}</a>
+            <div class="case-hero" id="summary">
+                <div>
+                    <div class="case-topline"><span class="case-name">{esc(project['name'])}</span>
+                        <span class="platform">{esc(project['platform'])}</span>{self.status(project)}
+                    </div>
+                    <h1>{esc(project['headline'])}</h1>
+                    <p class="case-deck">{esc(project['description'])}</p>
+                    <div class="case-actions">{self.external_links(project['links'])}
+                    <button type="button" class="button secondary print-button" hidden>{self.t('인쇄 / PDF 저장')}</button></div>
+                </div>
+                {self.visual(project, detail=True)}
+            </div>
+        </div>
+        <div class="case-layout container">
+            <aside class="case-sidebar">
+                <nav aria-label="{self.t('사례 목차')}">{toc}</nav>
+                <dl class="fact-grid">{facts}</dl>
+                <div class="chips">{chips(project['tech'])}</div>
+            </aside>
+            <article class="case-story">{''.join(self.section_html(section) for section in project['sections'])}</article>
+        </div>
+        <section class="next-project container"><div><h2>{self.t('다음 프로젝트')} · {esc(related['name'])}</h2>
+        <p>{esc(related['headline'])}</p></div>
+        <a class="button primary" href="../{related['slug']}/">{self.t('회고 읽기')} →</a></section></main>"""
         return self.shell(project['name'] + ' · ' + self.site['title'], project['description'], body, f'projects/{project["slug"]}/', article=True)
 
     def not_found(self):
@@ -210,7 +279,7 @@ def build():
             {'url': link['url'], 'label': link['labelEn']}
             for link in project['links']
         ]
-        localized_projects.append({**translated, 'category': project['category'], 'links': links})
+        localized_projects.append({**translated, 'links': links})
 
     base = os.environ.get('PORTFOLIO_BASE_URL', site['canonicalBase']).rstrip('/')
     locales = (
