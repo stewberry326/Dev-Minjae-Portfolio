@@ -78,6 +78,25 @@ class Portfolio:
         if not (ROOT / f'assets/projects/{slug}-cover.mp4').is_file():
             return self.site['videos'].get(slug)
 
+    def playback_example(self):
+        return f"""<figure class="playback-example" data-demo>
+            <figcaption>{self.t('빠른 말하기 · 동작 예시')}</figcaption>
+            <div class="sample-entry">
+                <p data-message>{self.t('창가에 앉아도 될까요?')}</p>
+                <button type="button" data-speak hidden>{self.t('소리 내 읽기')}</button>
+            </div>
+            <div class="sample-history" hidden>
+                <div class="sample-tools"><span>{self.t('최근 문구')}</span>
+                    <button type="button" data-reset>{self.t('처음부터')}</button>
+                </div>
+                <button type="button" data-replay>
+                    <span>{self.t('창가에 앉아도 될까요?')}</span>
+                    <strong>{self.t('다시 듣기')}</strong>
+                </button>
+            </div>
+            <p class="sample-status" role="status">{self.t('재생한 문장은 최근 문구에 남습니다.')}</p>
+        </figure>"""
+
     def visual(self, project, detail=False, priority=False):
         slug = project['slug']
         cover = image_path(slug + '-cover')
@@ -95,6 +114,8 @@ class Portfolio:
                     referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture"></iframe>
                 <figcaption><a href="https://youtu.be/{youtube}" target="_blank" rel="noopener noreferrer">{label} ↗</a> {caption}</figcaption>
             </figure>"""
+        if detail and slug == 'mogapa' and not cover:
+            return self.playback_example()
         if cover:
             src = '/' + cover
             alt = project['coverAlt']
@@ -134,7 +155,7 @@ class Portfolio:
         update_label = f'Updated {updated}' if self.lang == 'en' else f'{updated} 업데이트'
         return f'''<!doctype html>
     <html lang="{self.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{esc(title)}</title><meta name="description" content="{esc(description)}"><meta name="theme-color" content="#fcfcfd">
+    <title>{esc(title)}</title><meta name="description" content="{esc(description)}"><meta name="theme-color" content="#fbfaf6">
     <meta property="og:type" content="{'article' if article else 'website'}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(description)}"><meta property="og:locale" content="{locale}"><meta property="og:locale:alternate" content="{other_locale}">{metadata}
     <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css"><script src="/assets/app.js" defer></script></head>
     <body><a class="skip-link" href="#main">{self.t('본문으로 이동')}</a><header class="site-header"><div class="header-inner"><a class="brand" href="{self.home_url}" aria-label="{self.t('권민재 포트폴리오 홈')}">{brand}</a><nav aria-label="{self.t('주 메뉴')}"><a href="{self.home_url}#projects">{self.t('프로젝트')}</a><a href="{self.home_url}#about">{self.t('소개')}</a><a class="language-switch" href="{other_url}" lang="{other_lang}" hreflang="{other_lang}">{other_label}</a></nav></div></header>
@@ -147,7 +168,7 @@ class Portfolio:
         if not self.video_id(project['slug']) and not image_path(project['slug'] + '-cover'):
             meta.append(self.t('개념도'))
         link = f'projects/{project["slug"]}/'
-        return f"""<article class="project-card {'featured' if featured else ''}">
+        return f"""<article id="project-{project['slug']}" class="project-card {'featured' if featured else ''}">
             {self.visual(project, priority=featured)}
             <div class="card-body">
                 <div class="card-topline">{' · '.join(meta)} {self.status(project)}</div>
@@ -162,6 +183,14 @@ class Portfolio:
         </article>"""
 
     def home(self):
+        notes = []
+        for project in self.projects:
+            if note := project.get('aiNote'):
+                href = f'projects/{project["slug"]}/#{note["anchor"]}'
+                notes.append(
+                    f'<li><a href="{href}"><span>{esc(project["name"])}</span>'
+                    f'<strong>{esc(note["title"])}</strong><span aria-hidden="true">↗</span></a></li>'
+                )
         headline = '<br>'.join(esc(line) for line in self.site['headline'])
         portrait = ''
         if photo := image_path('profile', 'assets'):
@@ -181,16 +210,20 @@ class Portfolio:
                     <a class="text-link" href="mailto:{email}">{email}</a>
                     {self.external_links(self.site['links'])}{resume}
                 </div>
-            </div>{portrait}
+            </div>
+            <details class="work-notes" id="approach" open>
+                <summary>{self.t('AI와 작업한 과정')}</summary>
+                <ul>{''.join(notes)}</ul>
+            </details>
         </section>
         <section class="projects-section container" id="projects">
-            <h2>{self.t('프로젝트')}</h2>
+            <h2 class="sr-only">{self.t('프로젝트')}</h2>
             <div class="project-grid">{''.join(self.card(p, i == 0) for i, p in enumerate(self.projects))}</div>
         </section>
         <section class="about-section container" id="about">
-            <div><h2>{self.t('소개')}</h2><p>{esc(self.site['about'])}</p></div>
+            <div>{portrait}<h2>{self.t('소개')}</h2><p>{esc(self.site['about'])}</p></div>
             <div><h2>{self.t('활동')}</h2><ul>{activities}</ul>
-            <p class="tech-line">Swift · SwiftUI · RealityKit · Unity · GitHub · Miro</p></div>
+            </div>
         </section></main>"""
         return self.shell(self.site['title'], self.site['description'], body)
 
@@ -227,7 +260,7 @@ class Portfolio:
         toc = ''.join(f'<a href="#{s["id"]}">{esc(s["label"])}</a>' for s in project['sections'])
         facts = ''.join(f'<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>' for a, b in project['facts'])
         body = f"""<main id="main"><div class="case-intro container" id="top">
-            <a class="back-link" href="{self.home_url}#projects">← {self.t('전체 프로젝트')}</a>
+            <a class="back-link" href="{self.home_url}#project-{project['slug']}">← {self.t('전체 프로젝트')}</a>
             <div class="case-hero" id="summary">
                 <div>
                     <div class="case-topline"><span class="case-name">{esc(project['name'])}</span>

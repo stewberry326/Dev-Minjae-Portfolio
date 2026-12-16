@@ -6,8 +6,8 @@
     "status": "Released on the App Store",
     "headline": "How far should the next hold be?",
     "cardTitle": "A climbing game for Vision Pro",
-    "description": "I led gameplay design and built the controls in Unity. With about two weeks until our showcase rehearsal, I used each player’s reach to set the distance between holds.",
-    "cardSummary": "I designed a climb that spaces holds based on each player’s reach and built the controls in Unity.",
+    "description": "I had about two weeks to build the climb before our showcase rehearsal. A gap that felt easy to one player could put the next hold beyond someone else’s reach.",
+    "cardSummary": "I designed the rules for a Vision Pro game inspired by occupational therapy. Each player’s reach sets the distance to the next hold.",
     "tech": [
       "Unity",
       "visionOS",
@@ -43,8 +43,7 @@
         "label": "Game rules",
         "title": "Giving players a route they can reach",
         "body": [
-          "The same route could be easy for one person and out of reach for another. I used each player’s measured reach to space the holds and added rope grabs, jumps, and pickups to vary the movements.",
-          "I designed the tutorial so players can practice before the timed climb. They start the three-minute timer themselves by touching a miniature mountain."
+          "I used each player’s measured reach to space the holds. Rope grabs, jumps, and pickups gave players a reason to move their hands differently."
         ]
       },
       {
@@ -75,27 +74,16 @@
       },
       {
         "id": "implementation",
-        "label": "Building the controls",
-        "title": "What I decided and where I used AI",
+        "label": "Coding the climb in Unity",
+        "title": "When should the clock start?",
         "body": [
-          "I decided how the tutorial ended, when the timer started, and which sounds played when players grabbed with both hands or prepared to jump. I used a coding agent to draft and revise Unity code, then tried the controls and scene changes in the headset."
+          "I wanted players to learn the controls at their own pace. I decided the three minutes would start when they touched a miniature mountain after the tutorial. I also picked different sounds for gripping with both hands and preparing to jump.",
+          "I used a coding agent to draft and revise Unity code. The simulator could show me the scene, but I needed to wear the headset to check how the hands tracked and how the moving wall felt."
         ],
         "ownership": [
           [
-            "My decisions",
-            "Rules, controls, difficulty, and scene motion"
-          ],
-          [
-            "Coding agent",
-            "Drafting and revising Unity code"
-          ],
-          [
-            "My testing",
-            "Playing the climb and checking input and visibility in the headset"
-          ],
-          [
-            "Team work",
-            "Research, assets, release, and updates"
+            "Team",
+            "We researched the concept together. Teammates made the assets, and we released and updated the game together."
           ]
         ]
       },
@@ -110,7 +98,11 @@
       }
     ],
     "videoLabel": "Showcase trailer",
-    "videoCaption": "We made this trailer so visitors walking past our showcase booth could see how the game works in a few seconds."
+    "videoCaption": "We made this trailer so visitors walking past our showcase booth could see how the game works in a few seconds.",
+    "aiNote": {
+      "anchor": "implementation",
+      "title": "Coding the climb in Unity"
+    }
   },
   {
     "slug": "mogapa",
@@ -124,7 +116,7 @@
     "tech": [
       "Swift",
       "SwiftUI",
-      "AI-assisted prototyping"
+      "Web prototype"
     ],
     "facts": [
       [
@@ -153,10 +145,11 @@
       },
       {
         "id": "prototype",
-        "label": "Prototype",
-        "title": "Trying a conversation without speaking",
+        "label": "Prototyping a conversation",
+        "title": "A laptop, six teammates, and one rule",
         "body": [
-          "I gathered the features the team wanted to try and used AI to build a web prototype. The six of us took turns in pairs. One person typed messages and played them aloud while the others watched and took notes."
+          "I asked my teammates which features they needed to try a conversation. With AI’s help, I built a web prototype on my laptop. I remember the first version taking about 15 to 20 minutes. I spent more time revising it as we went.",
+          "The six of us took turns in pairs while the others watched. One person could only type and play messages aloud. If the listener missed a sentence, the person typing had to start over."
         ],
         "media": {
           "key": "mogapa-flow",
@@ -179,24 +172,6 @@
             "decision": "Keep recent messages available for replay.",
             "checked": "Teammates said the updated prototype took fewer steps. We didn’t count them."
           }
-        ],
-        "ownership": [
-          [
-            "My work",
-            "Web prototype, Quick Speak, phrase and category screens"
-          ],
-          [
-            "Team contribution",
-            "Recent-message storage, text-to-speech, and clearing the field in the released app"
-          ],
-          [
-            "AI assistance",
-            "Building the web prototype"
-          ],
-          [
-            "Testing scope",
-            "Internal role-play and observation"
-          ]
         ]
       },
       {
@@ -204,11 +179,15 @@
         "label": "Release and follow-up",
         "title": "What shipped and what I’d test next",
         "body": [
-          "The team brought both changes into the iOS app. I’d run the same conversation tasks before and after those changes with people who sometimes have difficulty speaking, and watch where they pause or need help."
+          "I built Quick Speak and the phrase and category screens. Teammates worked on text-to-speech, recent messages, and clearing the input after playback. Next time I’d try the same tasks with people who sometimes have trouble speaking and record where they pause or need help."
         ],
         "limit": "Our observations came from a role-play among teammates. We didn’t test with the people we designed for or measure what changed after launch."
       }
-    ]
+    ],
+    "aiNote": {
+      "anchor": "prototype",
+      "title": "Prototyping a conversation"
+    }
   },
   {
     "slug": "ovo",
@@ -261,11 +240,11 @@
       },
       {
         "id": "verification",
-        "label": "Debugging and testing",
-        "title": "Reproducing the drift with a button",
+        "label": "Tracing overlapping animations",
+        "title": "Making the bug happen twice",
         "body": [
-          "While teammates worked on hand gestures, I built a console with buttons to change direction, move, and play animations. Pressing them in quick succession let me reproduce the drift in position and facing direction.",
-          "I asked AI to diagram the animation flow so I could trace where the states overlapped. After making changes, I repeated the button presses in the simulator. Once the gestures were connected, I tried the same transitions on Vision Pro and didn’t see the drift in those checks."
+          "While teammates built gesture controls, I made a console with buttons for turning, moving, and playing animations. Switching quickly between them let me reproduce the drift.",
+          "I asked AI to draw the animation flow and explain it. I used the diagram to look for places where two movements might overlap. After changing the code, I repeated the inputs in the simulator. Once we connected gestures, I tried the transitions on Vision Pro and saw the character stay in place."
         ],
         "media": {
           "key": "ovo-debug",
@@ -279,14 +258,6 @@
           [
             "Joint work",
             "Integrating hand gestures with character behavior"
-          ],
-          [
-            "AI assistance",
-            "Learning the implementation, exploring alternatives, and tracing the flow"
-          ],
-          [
-            "My testing",
-            "Repeated simulator inputs and integrated tests on Vision Pro"
           ]
         ]
       },
@@ -301,7 +272,11 @@
       }
     ],
     "videoLabel": "App demo",
-    "videoCaption": "A demonstration of OVO on Apple Vision Pro."
+    "videoCaption": "A demonstration of OVO on Apple Vision Pro.",
+    "aiNote": {
+      "anchor": "verification",
+      "title": "Tracing overlapping animations"
+    }
   },
   {
     "slug": "jellyfish",

@@ -2,10 +2,10 @@
   "title": "Minjae Kwon | Product & Development Portfolio",
   "description": "Minjae Kwon's portfolio. See how I designed gameplay for Vision Pro, prototyped an iOS speech aid, and built an interactive forecast map.",
   "headline": [
-    "I build a prototype when the team needs to make a call."
+    "What changed when we tried it"
   ],
-  "intro": "I designed gameplay for Apple Vision Pro and built an iOS speech aid with my team.",
-  "about": "I studied technology management and computer science. At the Apple Developer Academy @ POSTECH, I worked with designers and developers to release three apps. I’m interested in how people learn a new interaction, from grabbing their first hold to replaying a missed message.",
+  "intro": "I designed a climbing game and built a speech app with my teams. Playing the game made me rethink how the wall moved. Trying a conversation showed us why a message needed a replay button.",
+  "about": "I studied technology management and computer science. At the Apple Developer Academy @ POSTECH, I worked with designers and developers to ship three apps. I’m especially interested in how people learn unfamiliar controls, like picking up a virtual object with their hands.",
   "activities": [
     [
       "2026.03 – 12",
