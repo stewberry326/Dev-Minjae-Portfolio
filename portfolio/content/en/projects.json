@@ -4,10 +4,10 @@
     "name": "DYNO",
     "platform": "Apple Vision Pro",
     "status": "Released on the App Store",
-    "headline": "How far should the next hold be?",
+    "headline": "How far should a player have to reach?",
     "cardTitle": "A climbing game for Vision Pro",
-    "description": "I had about two weeks to build the climb before our showcase rehearsal. A gap that felt easy to one player could put the next hold beyond someone else’s reach.",
-    "cardSummary": "I designed the rules for a Vision Pro game inspired by occupational therapy. Each player’s reach sets the distance to the next hold.",
+    "description": "In DYNO, players reach for handholds to climb a virtual wall. I led gameplay design and built the controls in Unity. With about two weeks until our showcase rehearsal, I had to decide how to set the difficulty for players with different reaches.",
+    "cardSummary": "I designed the rules and built the controls. I adjusted the route to each player’s reach and changed how the wall moved after it made me dizzy during a playtest.",
     "tech": [
       "Unity",
       "visionOS",
@@ -47,6 +47,21 @@
         ]
       },
       {
+        "id": "implementation",
+        "label": "Timer and controls",
+        "title": "When should the clock start?",
+        "body": [
+          "I wanted players to learn the controls at their own pace. I decided the three minutes would start when they touched a miniature mountain after the tutorial. I also picked different sounds for gripping with both hands and preparing to jump.",
+          "I used a coding agent to draft and revise Unity code. The simulator could show me the scene, but I needed to wear the headset to check how the hands tracked and how the moving wall felt."
+        ],
+        "ownership": [
+          [
+            "Team",
+            "We visited the hospital and climbing gym together. Teammates created the game assets."
+          ]
+        ]
+      },
+      {
         "id": "iteration",
         "label": "Testing and changes",
         "title": "What changed after I played it in the headset",
@@ -73,46 +88,28 @@
         }
       },
       {
-        "id": "implementation",
-        "label": "Coding the climb in Unity",
-        "title": "When should the clock start?",
-        "body": [
-          "I wanted players to learn the controls at their own pace. I decided the three minutes would start when they touched a miniature mountain after the tutorial. I also picked different sounds for gripping with both hands and preparing to jump.",
-          "I used a coding agent to draft and revise Unity code. The simulator could show me the scene, but I needed to wear the headset to check how the hands tracked and how the moving wall felt."
-        ],
-        "ownership": [
-          [
-            "Team",
-            "We researched the concept together. Teammates made the assets, and we released and updated the game together."
-          ]
-        ]
-      },
-      {
         "id": "reflection",
-        "label": "Next playtest",
-        "title": "Can players start the climb on their own?",
+        "label": "Release and next test",
+        "title": "Can a new player start without help?",
         "body": [
-          "We released DYNO on the App Store and shipped updates. In the next playtest, I’d watch whether players grab the first hold without help after the tutorial and note which scene changes make them uncomfortable."
+          "At the showcase, I could explain the controls in person. Someone downloading the game would have to rely on the tutorial. After launch, our team updated the tutorial, the rope controls, and the instructions for measuring reach.",
+          "In the next playtest, I’d count how many first-time players grab the first hold without help after the tutorial. If they reach for the right spot but can’t grab it, I’d check hand tracking. If they pause before reaching, I’d revisit the visual cue."
         ],
         "limit": "Therapists reviewed the prototype. The motion changes felt better to me on Vision Pro. We didn’t measure rehabilitation outcomes."
       }
     ],
     "videoLabel": "Showcase trailer",
-    "videoCaption": "We made this trailer so visitors walking past our showcase booth could see how the game works in a few seconds.",
-    "aiNote": {
-      "anchor": "implementation",
-      "title": "Coding the climb in Unity"
-    }
+    "videoCaption": "We made this trailer for visitors who might only glance at our booth on their way past."
   },
   {
     "slug": "mogapa",
     "name": "Mogapa",
     "platform": "iOS and web prototype",
     "status": "Released on iOS",
-    "headline": "When the listener misses a message",
-    "cardTitle": "An app that reads typed messages aloud",
-    "description": "I built a web prototype that reads messages aloud. In a role-play with my team, we found that repeating a sentence meant typing it twice. I added replay to the prototype and built the Quick Speak screen on iOS.",
-    "cardSummary": "I built a web prototype and an iOS screen for speaking through typed messages. A team role-play led us to add replay.",
+    "headline": "What if the listener missed a sentence?",
+    "cardTitle": "An app that reads messages aloud",
+    "description": "Our six-person team wanted to help people who temporarily have trouble speaking. I suggested a way to agree on whom to design for, built a web prototype with AI, and implemented the Quick Speak screen on iOS.",
+    "cardSummary": "I built a web prototype so our team could try a conversation without speaking. We found ourselves retyping missed messages. I added replay to the prototype, and the team shipped it on iOS.",
     "tech": [
       "Swift",
       "SwiftUI",
@@ -183,11 +180,7 @@
         ],
         "limit": "Our observations came from a role-play among teammates. We didn’t test with the people we designed for or measure what changed after launch."
       }
-    ],
-    "aiNote": {
-      "anchor": "prototype",
-      "title": "Prototyping a conversation"
-    }
+    ]
   },
   {
     "slug": "ovo",
@@ -196,8 +189,8 @@
     "status": "Released on visionOS",
     "headline": "Tracking down a drifting character",
     "cardTitle": "A character that responds to hand gestures",
-    "description": "I wrote the animations for a creature that responds to hand gestures. While my teammates worked on gesture controls, I built a console to reproduce a bug that made the creature drift.",
-    "cardSummary": "I animated the character and built a console to reproduce a movement bug before gesture controls were ready.",
+    "description": "OVO is a virtual creature that comes closer when you gesture. When it switched from hovering to moving, it sometimes drifted up or down. I needed a way to trigger that transition repeatedly.",
+    "cardSummary": "I built the character’s animations and a console to test them while teammates worked on gesture controls. Once we connected the two, I tested the interactions on Vision Pro.",
     "tech": [
       "Swift",
       "RealityKit",
@@ -272,11 +265,7 @@
       }
     ],
     "videoLabel": "App demo",
-    "videoCaption": "A demonstration of OVO on Apple Vision Pro.",
-    "aiNote": {
-      "anchor": "verification",
-      "title": "Tracing overlapping animations"
-    }
+    "videoCaption": "A demonstration of OVO on Apple Vision Pro."
   },
   {
     "slug": "jellyfish",
@@ -285,8 +274,8 @@
     "status": "Hackathon submission",
     "headline": "Comparing jellyfish forecasts by beach",
     "cardTitle": "Jellyfish Forecast Map",
-    "description": "I helped design the forecasting model and built the main map for our hackathon submission. Swimmers could compare predicted sightings across beaches as soon as they opened the app.",
-    "cardSummary": "I helped design the forecasting model and built a map to compare predicted sightings across beaches.",
+    "description": "Our team built an app for swimmers choosing between beaches. I helped design a forecasting model using public data and built the map that shows its predictions.",
+    "cardSummary": "Weekly reports showed where jellyfish had already appeared. I helped design the forecasting model and built a map for comparing beaches before a swim.",
     "tech": [
       "Public data",
       "Forecasting model",

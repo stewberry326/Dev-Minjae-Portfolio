@@ -183,14 +183,6 @@ class Portfolio:
         </article>"""
 
     def home(self):
-        notes = []
-        for project in self.projects:
-            if note := project.get('aiNote'):
-                href = f'projects/{project["slug"]}/#{note["anchor"]}'
-                notes.append(
-                    f'<li><a href="{href}"><span>{esc(project["name"])}</span>'
-                    f'<strong>{esc(note["title"])}</strong><span aria-hidden="true">↗</span></a></li>'
-                )
         headline = '<br>'.join(esc(line) for line in self.site['headline'])
         portrait = ''
         if photo := image_path('profile', 'assets'):
@@ -205,19 +197,17 @@ class Portfolio:
             <div class="hero-copy">
                 <p class="eyebrow">{self.t('서비스 기획 · 개발')}</p>
                 <h1>{headline}</h1>
+            </div>
+            <div class="hero-description" id="approach">
                 <p class="intro">{esc(self.site['intro'])}</p>
                 <div class="resource-links">
                     <a class="text-link" href="mailto:{email}">{email}</a>
                     {self.external_links(self.site['links'])}{resume}
                 </div>
             </div>
-            <details class="work-notes" id="approach" open>
-                <summary>{self.t('AI와 작업한 과정')}</summary>
-                <ul>{''.join(notes)}</ul>
-            </details>
         </section>
         <section class="projects-section container" id="projects">
-            <h2 class="sr-only">{self.t('프로젝트')}</h2>
+            <h2>{self.t('프로젝트')}</h2>
             <div class="project-grid">{''.join(self.card(p, i == 0) for i, p in enumerate(self.projects))}</div>
         </section>
         <section class="about-section container" id="about">

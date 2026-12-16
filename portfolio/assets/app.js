@@ -14,11 +14,6 @@ if (printButton) {
   printButton.addEventListener('click', () => window.print());
 }
 
-const notes = document.querySelector('.work-notes');
-if (notes && matchMedia('(max-width: 760px)').matches && location.hash !== '#approach') {
-  notes.open = false;
-}
-
 const contents = document.querySelector('.case-sidebar nav');
 if (contents) {
   const links = [...contents.querySelectorAll('a')];

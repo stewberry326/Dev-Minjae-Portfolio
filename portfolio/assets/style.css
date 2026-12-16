@@ -36,31 +36,18 @@ p { line-height: 1.85; }
 .header-inner { width: min(var(--max), calc(100% - 96px)); margin: auto; min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: flex; align-items: baseline; gap: 9px; white-space: nowrap; line-height: 1.25; }
 .brand-name { font-size: 1.3rem; font-weight: 750; letter-spacing: -.045em; }
-.brand-label { color: var(--accent); font-size: .9375rem; font-weight: 550; letter-spacing: -.02em; }
+.brand-label { color: var(--muted); font-size: .9375rem; font-weight: 550; letter-spacing: -.02em; }
 .brand:hover { text-decoration: none; }
 .site-header nav { display: flex; gap: 30px; font-size: .875rem; }
 .site-header nav a { white-space: nowrap; }
 .language-switch { border-inline-start: 1px solid var(--line); padding-inline-start: 18px; font-weight: 650; }
 .site-header nav a { display: inline-flex; align-items: center; min-height: 44px; }
-.hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(36px, 6vw, 100px); align-items: center; padding-block: 58px 50px; }
-.work-notes { border-top: 2px solid var(--ink); }
-.work-notes summary { font-weight: 650; font-size: .95rem; padding: 14px 0 10px; cursor: pointer; list-style: none; }
-.work-notes summary::-webkit-details-marker { display: none; }
-.work-notes summary::after { content: "+"; float: right; }
-.work-notes[open] summary::after { content: "−"; }
-.work-notes summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.work-notes ul { list-style: none; margin: 0; padding: 0; }
-.work-notes a { display: grid; grid-template-columns: 4rem 1fr auto; align-items: baseline; gap: 8px; border-bottom: 1px solid var(--line); padding-block: 13px; font-size: .94rem; line-height: 1.4; }
-.work-notes a:hover { color: var(--accent); text-decoration: none; }
-.work-notes a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
-.work-notes a span { font-weight: 600; font-size: .8rem; color: var(--accent); }
-.work-notes strong { font-weight: 500; }
-.work-notes a span:last-child { font-size: 1rem; }
-.hero h1, .case-intro h1 { font-family: Georgia, "AppleMyungjo", "Nanum Myeongjo", "Batang", serif; font-weight: 600; }
-:lang(en) .hero h1, :lang(en) .case-intro h1 { font-weight: 500; letter-spacing: -.045em; }
+.hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(32px, 5vw, 80px); align-items: start; padding-block: 52px 42px; }
+.case-intro h1 { font-family: Georgia, "AppleMyungjo", "Nanum Myeongjo", "Batang", serif; font-weight: 600; }
+html:lang(en) .case-intro h1 { font-weight: 500; letter-spacing: -.045em; }
 .hero-copy { max-width: 790px; }
-.eyebrow, .card-topline { font-weight: 650; color: var(--accent); font-size: .9rem; }
-.hero h1 { font-size: clamp(2.25rem, 4.2vw, 3.6rem); line-height: 1.21; letter-spacing: -.055em; margin-block: 12px 18px; text-wrap: balance; }
+.eyebrow, .card-topline { font-weight: 650; color: var(--muted); font-size: .9rem; }
+.hero h1 { font-size: clamp(1.95rem, 3.38vw, 2.95rem); line-height: 1.21; letter-spacing: -.055em; margin-block: 10px 0; text-wrap: balance; }
 .intro { max-width: 630px; font-size: 1.06rem; color: var(--muted); line-height: 1.7; }
 .hero .resource-links { margin-top: 12px; }
 .profile-photo { float: left; margin: 0 24px 12px 0; width: 115px; height: auto; object-fit: cover; aspect-ratio: 1; border-radius: 50%; }
@@ -83,11 +70,11 @@ p { line-height: 1.85; }
 .card-body { display: flex; flex: 1; flex-direction: column; align-items: start; }
 .card-topline { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .platform, .tech-line { font-size: .875rem; color: var(--muted); }
-.status { color: var(--accent); font-weight: 600; font-size: .875rem; }
+.status { color: var(--muted); font-weight: 600; font-size: .875rem; }
 .card-body h3 { margin-block: 6px 10px; font-size: 1.45rem; text-wrap: balance; }
 .featured h3 { font-size: clamp(1.7rem, 2.5vw, 2.2rem); }
 .card-description { color: #44514e; line-height: 1.7; }
-.tech-line { margin-block: 12px 18px; }
+.tech-line { margin-block: 10px 16px; }
 .card-bottom { display: flex; gap: 14px; align-items: center; margin-top: auto; flex-wrap: wrap; }
 .read-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; color: var(--accent); }
 .featured .read-link { padding: 0 18px; border-radius: 4px; color: white; background: var(--accent); }
@@ -107,7 +94,7 @@ p { line-height: 1.85; }
 .about-section p { color: var(--muted); }
 .about-section ul { list-style: none; margin: 0; padding: 0; }
 .about-section li { display: flex; gap: 16px; margin-bottom: 10px; }
-.about-section time { flex: none; width: 105px; font-size: .875rem; color: var(--accent); }
+.about-section time { flex: none; width: 105px; font-size: .875rem; color: var(--muted); }
 .resource-links, .case-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
 .resource-links .text-link { display: inline-flex; align-items: center; min-height: 44px; margin-right: 10px; }
 .resource-links:empty { display: none; }
@@ -123,7 +110,7 @@ p { line-height: 1.85; }
 .back-link { font-size: .875rem; color: var(--muted); text-decoration: underline; text-underline-offset: 5px; }
 .case-hero { grid-template-columns: 1fr 1.15fr; margin-block: 30px 42px; }
 .case-topline { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; }
-.case-name { font-size: 1.1rem; font-weight: 700; color: var(--accent); }
+.case-name { font-size: 1.1rem; font-weight: 700; color: var(--muted); }
 .case-intro h1 { font-size: clamp(2rem, 3.2vw, 2.85rem); line-height: 1.24; margin-block: 14px; text-wrap: balance; }
 .case-deck { color: var(--muted); line-height: 1.75; }
 .case-actions { margin-top: 16px; }
@@ -189,12 +176,9 @@ p { line-height: 1.85; }
   .header-inner { min-height: 58px; gap: 10px; }
   .site-header nav { font-size: .85rem; gap: 14px; }
   .language-switch { padding-left: 12px; }
-  .hero { display: block; padding: 0; }
-  .hero-copy { padding-block: 30px 16px; }
-  .work-notes { border-top: 1px solid var(--line); }
-  .work-notes summary { padding-block: 10px; }
-  .work-notes a { grid-template-columns: 3.25rem 1fr auto; font-size: .9rem; }
-  .hero h1 { font-size: clamp(1.9rem, 9.5vw, 2.8rem); }
+  .hero { display: block; padding-block: 0 20px; }
+  .hero-copy { padding-block: 26px 12px; }
+  .hero h1 { font-size: clamp(1.65rem, 7.85vw, 2.4rem); }
   .profile-photo { width: 80px; margin-right: 18px; }
   .intro, .card-description { font-size: .95rem; }
   .hero .text-link { font-size: .85rem; margin-right: 0; }
@@ -259,7 +243,6 @@ p { line-height: 1.85; }
   .project-visual figcaption { position: static; color: #333; background: none; font-size: 8pt; }
   h2, h3 { break-after: avoid; }
   .hero { display: block; padding-block: 20px; }
-  .work-notes { margin-top: 20px; }
   .hero h1 { font-size: 26pt; }
   .project-card { break-inside: avoid; }
   .project-visual img { max-height: 180px; }
