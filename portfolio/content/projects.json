@@ -350,7 +350,13 @@
         "limit": "이후 관측 기록과 비교해 예측 정확도를 검증하지는 못했습니다."
       }
     ],
-    "links": [],
+    "links": [
+      {
+        "label": "GitHub에서 VillyFish 팀 코드 보기",
+        "labelEn": "View the VillyFish team repository on GitHub",
+        "url": "https://github.com/Mokto-Puzzle/2026-JunctionX-Korea-Team-35-Mokto-Puzzle"
+      }
+    ],
     "coverAlt": "VillyFish 팀 발표 자료의 지도, 해변 비교, 장소 상세 화면",
     "cardTitle": "해파리 출현 예측 지도",
     "cardSummary": "해파리 출현 보고서는 주간 단위였고, 수영객에게 필요한 건 오늘의 정보였습니다. 팀원과 해파리의 이동을 예측할 방법을 찾고 해변을 비교하는 화면을 만들었습니다.",
