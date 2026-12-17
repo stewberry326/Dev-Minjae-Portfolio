@@ -1,0 +1,94 @@
+{
+  "dyno": [
+    {
+      "section": "implementation",
+      "key": "dyno-start",
+      "width": 1040,
+      "height": 585,
+      "ko": {
+        "alt": "잔디밭에 놓인 미니어처 산 위로 ‘디오라마를 터치하세요’라는 안내가 보입니다.",
+        "caption": "DYNO 시작 화면 · 플레이어가 작은 산을 터치하면 3분이 시작됩니다."
+      },
+      "en": {
+        "alt": "A prompt above a miniature mountain in a clearing reads “Touch the diorama.”",
+        "caption": "DYNO start screen · Touching the miniature mountain starts the three-minute timer."
+      }
+    },
+    {
+      "section": "decisions",
+      "key": "dyno-full-course",
+      "width": 900,
+      "height": 2000,
+      "ko": {
+        "alt": "출발 지점부터 정상까지 크기가 다른 바위가 이어진 코스 전경",
+        "caption": "개발 중 미리보기 · 코스 전체"
+      },
+      "en": {
+        "alt": "Full climbing route with rock formations of different sizes from start to summit",
+        "caption": "Development preview · Full route"
+      }
+    },
+    {
+      "section": "decisions",
+      "key": "dyno-lower-rope",
+      "width": 900,
+      "height": 1400,
+      "ko": {
+        "alt": "아래쪽 밧줄을 따라 올라가면 여러 색의 홀드가 박힌 바위들이 이어지는 구간",
+        "caption": "개발 중 미리보기 · 밧줄과 홀드 배치"
+      },
+      "en": {
+        "alt": "Rope leading to a chain of rocks with colored holds",
+        "caption": "Development preview · Rope and holds"
+      }
+    }
+  ],
+  "mogapa": [
+    {
+      "section": "reflection",
+      "key": "mogapa-cover",
+      "width": 600,
+      "height": 1299,
+      "ko": {
+        "alt": "빠른 말하기 화면에서 최근 문구가 선택되어 있고, 문구 목록 아래에 추가 버튼이 있습니다.",
+        "caption": "모가파 iOS · 빠른 말하기에서 자주 쓰는 문구를 미리 저장할 수 있습니다."
+      },
+      "en": {
+        "alt": "Quick Speak with Recent selected, a list of Korean phrases and an add button below.",
+        "caption": "Mogapa for iOS · Quick Speak lets you save phrases you use often."
+      }
+    }
+  ],
+  "ovo": [
+    {
+      "section": "context",
+      "key": "ovo-gesture",
+      "width": 1040,
+      "height": 585,
+      "ko": {
+        "alt": "OVO 튜토리얼의 두 번째 단계에 손바닥 위로 올라온 캐릭터 그림이 보입니다.",
+        "caption": "OVO 손짓 안내 · 손바닥을 위로 펴면 캐릭터가 손 위로 올라옵니다."
+      },
+      "en": {
+        "alt": "Step two of the OVO tutorial illustrates the character sitting on an open palm.",
+        "caption": "OVO gesture tutorial · Hold your hand out palm up to bring the character onto it."
+      }
+    }
+  ],
+  "jellyfish": [
+    {
+      "section": "reflection",
+      "key": "jellyfish-map",
+      "width": 640,
+      "height": 1392,
+      "ko": {
+        "alt": "시뮬레이터에서 실행한 VillyFish 화면. 칠포해수욕장을 가장 안전한 선택으로 표시한 문구 아래에 시간 막대와 이동 예측 지도가 있다.",
+        "caption": "시뮬레이터 캡처 · 화면 속 추천은 해커톤 시제품의 예시이며 실제 안전 정보가 아닙니다."
+      },
+      "en": {
+        "alt": "VillyFish in the iOS simulator. A recommendation for Chilpo Beach appears above a time slider and a projected path.",
+        "caption": "Simulator capture · The recommendation is part of a hackathon prototype. It is not safety advice."
+      }
+    }
+  ]
+}

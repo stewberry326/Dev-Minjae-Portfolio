@@ -114,7 +114,7 @@ class Portfolio:
                     referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture"></iframe>
                 <figcaption><a href="https://youtu.be/{youtube}" target="_blank" rel="noopener noreferrer">{label} ↗</a> {caption}</figcaption>
             </figure>"""
-        if detail and slug == 'mogapa' and not cover:
+        if detail and slug == 'mogapa':
             return self.playback_example()
         if cover:
             src = '/' + cover
@@ -127,7 +127,9 @@ class Portfolio:
             alt = project['name'] + ' · ' + self.t('개념도')
         loading = 'fetchpriority="high"' if priority or detail else 'loading="lazy"'
         caption = ''
-        if detail and not cover and not youtube:
+        if detail and cover and project.get('coverCaption'):
+            caption = f'<figcaption>{esc(project["coverCaption"])}</figcaption>'
+        elif detail and not cover and not youtube:
             caption = f'<figcaption>{self.t("개념도")}</figcaption>'
         return f'<figure class="project-visual {slug}"><img src="{src}" alt="{esc(alt)}" width="960" height="540" {loading}>{caption}</figure>'
 
@@ -236,6 +238,18 @@ class Portfolio:
                 content += f'<video class="evidence-media" controls playsinline preload="metadata" aria-label="{alt}" src="/assets/projects/{key}.mp4"></video>'
             elif real := image_path(key):
                 content += f'<figure class="evidence-media"><img src="/{esc(real)}" alt="{alt}" loading="lazy"></figure>'
+        if screens := section.get('screens'):
+            label = '크게 보기' if self.lang == 'ko' else 'View full image'
+            content += '<div class="screen-gallery">'
+            for screen in screens:
+                src = esc(screen['src'])
+                caption = esc(screen['caption'])
+                content += f"""<figure class="product-screen">
+                    <img src="/{src}" width="{screen['width']}" height="{screen['height']}"
+                         alt="{esc(screen['alt'])}" loading="lazy">
+                    <figcaption>{caption} <a href="/{src}" aria-label="{caption} · {label}">{label}</a></figcaption>
+                </figure>"""
+            content += '</div>'
         if section.get('ownership'):
             content += '<dl class="ownership">' + ''.join(f'<div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>' for a,b in section['ownership']) + '</dl>'
         if section.get('limit'):
@@ -309,6 +323,16 @@ def build():
         Portfolio('ko', site, projects, base, {}),
         Portfolio('en', localized_site, localized_projects, base, read_content('en/ui.json')),
     )
+    screens = read_content('screens.json')
+    for locale in locales:
+        for project in locale.projects:
+            sections = {s['id']: s for s in project['sections']}
+            for screen in screens.get(project['slug'], []):
+                source = image_path(screen['key'])
+                section = sections.get(screen['section'])
+                if not source or section is None:
+                    raise ValueError(f"Missing project image or section: {screen['key']} ({locale.lang})")
+                section.setdefault('screens', []).append({**screen, **screen[locale.lang], 'src': source})
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()

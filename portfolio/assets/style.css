@@ -66,6 +66,7 @@ html:lang(en) .case-intro h1 { font-weight: 500; letter-spacing: -.045em; }
 .project-visual img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: contain; }
 .project-visual figcaption { padding: 6px 14px; color: var(--muted); font-size: .8rem; background: var(--soft); }
 .mogapa { background: #e9eaf8; }
+.project-visual.mogapa img[src$="mogapa-cover.webp"] { object-fit: cover; object-position: 50% 34%; }
 .jellyfish { background: #dceef1; }
 .card-body { display: flex; flex: 1; flex-direction: column; align-items: start; }
 .card-topline { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
@@ -163,6 +164,14 @@ html:lang(en) .case-intro h1 { font-weight: 500; letter-spacing: -.045em; }
 .not-found p { margin-block: 25px; }
 .evidence-media { margin-top: 25px; }
 .evidence-media img { width: 100%; height: auto; border-radius: 4px; }
+.screen-gallery { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px; margin-top: 24px; }
+.product-screen { min-width: 0; break-inside: avoid; }
+.product-screen img { max-height: 600px; width: auto; height: auto; max-width: 100%; margin-inline: auto; border-radius: 5px; }
+.product-screen:not(:only-child) img { width: 100%; aspect-ratio: 9/17; object-fit: contain; background: #101419; }
+@media (max-width: 520px) { .screen-gallery { gap: 10px; } }
+@media print { .product-screen img { max-height: 230px; } .product-screen a { display: none; } }
+.product-screen figcaption { text-wrap: pretty; margin-top: 10px; color: var(--muted); font-size: .875rem; line-height: 1.6; }
+.product-screen a { display: block; width: fit-content; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 @media (max-width: 960px) {
   .container, .header-inner, .site-footer { width: calc(100% - 56px); }
   .project-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }

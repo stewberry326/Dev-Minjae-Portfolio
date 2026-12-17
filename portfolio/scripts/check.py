@@ -66,6 +66,8 @@ pages = {p.resolve(): Page(p) for p in OUT.rglob('*.html')}
 content = ROOT / 'content'
 projects = json.loads((content / 'projects.json').read_text())
 site = json.loads((content / 'site.json').read_text())
+screens = json.loads((content / 'screens.json').read_text())
+assert set(screens) <= {p['slug'] for p in projects}, 'Unknown project in screens.json'
 assert len(pages) == 2 * (len(projects) + 2), 'Expected home, cases and 404 in both languages'
 for locale in ('', 'en'):
     home = pages[OUT / locale / 'index.html']
@@ -84,6 +86,10 @@ for locale in ('', 'en'):
     statuses = 0
     for project in projects:
         case = pages[OUT / locale / 'projects' / project['slug'] / 'index.html']
+        for screen in screens.get(project['slug'], []):
+            root = '/assets/projects/' + screen['key'] + '.'
+            assert sum(ref.startswith(root) for ref in case.refs) == 2, f'Check image and full view: {case.path} {root}'
+            assert screen[case.lang]['caption'].strip(), f'Missing caption: {case.path} {root}'
         urls = [link['url'] for link in project['links']]
         for url in urls:
             assert home.refs.count(url) == case.refs.count(url) == 1, f'Check resource: {case.path} {url}'
